@@ -1,0 +1,62 @@
+name: Reconstruct and package DEM2 archive
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_EXTRACTION.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-archive-recovery
+  cancel-in-progress: false
+
+jobs:
+  reconstruct-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository without materializing LFS pointers
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+          fetch-depth: 1
+
+      - name: Check runner disk and fetch LFS objects once
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h .
+          git lfs install --local
+          git lfs fetch origin main
+          df -h .
+
+      - name: Reconstruct original ZIP and stream extracted contents into release parts
+        run: python tools/package_dem2_archive.py
+
+      - name: Publish extracted package and integrity reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="dem2-extracted-2026-12-10"
+          gh release create "$TAG" recovery_output/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "DEM2 — extracted and verified contents" \
+            --notes-file recovery_output/DEM2_EXTRACTION_REPORT.md
+
+      - name: Save inventory and extraction report in the recovery branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery_output/DEM2_inventory.csv recovery_output/DEM2_summary.json recovery_output/DEM2_EXTRACTION_REPORT.md recovery_output/DEM2_join_parts.cmd recovery_output/SHA256SUMS.txt
+          git commit -m "Add verified DEM2 extraction inventory and report"
+          git push origin HEAD:recovery/dem2-extract-packaging
