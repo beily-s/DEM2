@@ -173,6 +173,15 @@ def make_tar_package():
                     summary_roots[clean.split("/", 1)[0]] += 1
                     if info.is_dir():
                         dir_count += 1
+                        dirname = clean.rstrip("/") + "/"
+                        dirinfo = tarfile.TarInfo(dirname)
+                        dirinfo.type = tarfile.DIRTYPE
+                        dirinfo.mode = ((info.external_attr >> 16) & 0o777) or 0o755
+                        try:
+                            dirinfo.mtime = int(time.mktime((*info.date_time, 0, 0, -1)))
+                        except Exception:
+                            dirinfo.mtime = 0
+                        tf.addfile(dirinfo)
                         csvw.writerow([index, clean, kind, 0, 0, f"{info.CRC:08x}", "", status])
                         continue
                     ti = tarfile.TarInfo(target)
