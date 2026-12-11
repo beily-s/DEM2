@@ -32,7 +32,7 @@ jobs:
           set -euo pipefail
           df -h .
           git lfs install --local
-          git lfs fetch origin main
+          git lfs fetch origin HEAD
           df -h .
 
       - name: Verify source ZIP through virtual LFS concatenation and stream contents into release parts
