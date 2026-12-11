@@ -45,16 +45,24 @@ jobs:
           Get-ChildItem hkx_fxo_input | Select-Object Name,Length
           Get-PSDrive -Name C | Select-Object Used,Free
 
-      - name: Obtain pinned BlueThinner Lite v1.1.0 converters
+      - name: Obtain official BlueThinner Lite v1.1.0 release converters
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Force -Path vendor | Out-Null
-          git clone --depth 1 --branch v1.1.0 https://github.com/abso1utezer0/BlueThinnerLite.git vendor/BlueThinnerLite
-          git -C vendor/BlueThinnerLite rev-parse HEAD
-          if (!(Test-Path vendor/BlueThinnerLite/thirdparty/AssetCc2.exe)) { throw "AssetCc2.exe is missing." }
-          if (!(Test-Path vendor/BlueThinnerLite/thirdparty/DXDecompilerCmd.exe)) { throw "DXDecompilerCmd.exe is missing." }
-          Get-ChildItem vendor/BlueThinnerLite/thirdparty | Select-Object Name,Length
+          gh release download v1.1.0 --repo abso1utezer0/BlueThinnerLite --dir vendor --pattern "BlueThinnerLite_v1.1.0.zip"
+          $bundle = Get-Item vendor/BlueThinnerLite_v1.1.0.zip
+          if ($bundle.Length -ne 46635967) { throw "BlueThinner release bundle size mismatch: $($bundle.Length)" }
+          Expand-Archive -LiteralPath $bundle.FullName -DestinationPath vendor/BlueThinnerLite -Force
+          $assetcc = Get-ChildItem vendor/BlueThinnerLite -Recurse -File -Filter "AssetCc2.exe" | Select-Object -First 1
+          $dx = Get-ChildItem vendor/BlueThinnerLite -Recurse -File -Filter "DXDecompilerCmd.exe" | Select-Object -First 1
+          if (!$assetcc) { throw "AssetCc2.exe is missing from the official v1.1.0 release bundle." }
+          if (!$dx) { throw "DXDecompilerCmd.exe is missing from the official v1.1.0 release bundle." }
+          if (!(Test-Path (Join-Path $dx.DirectoryName "DXDecompiler.dll"))) { throw "DXDecompiler.dll is missing beside DXDecompilerCmd.exe." }
+          Add-Content $env:GITHUB_ENV "BLUETHINNER_HOME=$((Resolve-Path vendor/BlueThinnerLite).Path)"
+          Get-ChildItem $assetcc.DirectoryName | Select-Object Name,Length
 
       - name: Run preflight and decompile all HKX/HKB and FXO assets
         shell: pwsh
