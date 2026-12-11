@@ -323,13 +323,26 @@ def extract_and_inventory_nested(parts, expected_inner):
                             continue
 
                         safe_names = [safe_path(i.filename) for i in infos]
-                        valid_names = [p for p in safe_names if p]
-                        if valid_names and all(
-                            len(PurePosixPath(p).parts) > 1
-                            and PurePosixPath(p).parts[0].casefold() == archive_stem.casefold()
-                            for p in valid_names
-                        ):
-                            archive["strip_wrapper"] = True
+                        file_names = [
+                            safe_names[i] for i, info in enumerate(infos)
+                            if not info.is_dir() and safe_names[i]
+                        ]
+                        file_parts = [PurePosixPath(p).parts for p in file_names]
+                        strip_wrapper = bool(file_parts) and all(
+                            len(parts) > 1 and parts[0].casefold() == archive_stem.casefold()
+                            for parts in file_parts
+                        )
+                        if strip_wrapper:
+                            for info, clean in zip(infos, safe_names):
+                                if not clean:
+                                    continue
+                                path_parts = PurePosixPath(clean).parts
+                                if info.is_dir() and len(path_parts) == 1 and path_parts[0].casefold() == archive_stem.casefold():
+                                    continue
+                                if not path_parts or path_parts[0].casefold() != archive_stem.casefold():
+                                    strip_wrapper = False
+                                    break
+                        archive["strip_wrapper"] = strip_wrapper
 
                         duplicate_groups = defaultdict(list)
                         archive_records = []
@@ -473,6 +486,10 @@ def plan_merged_files(records, directory_targets):
                     rec["status"] = "IDENTICAL_CONFLICT_VARIANT_DEDUPLICATED"
                     rec["output_target"] = ""
 
+    for directory in list(directory_targets):
+        parts = PurePosixPath(directory).parts
+        for i in range(1, len(parts)):
+            directory_targets.add("/".join(parts[:i]))
     dir_keys = {d.casefold() for d in directory_targets}
     path_type_conflicts = 0
     for rec in selected:
