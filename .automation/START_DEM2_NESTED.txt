@@ -1,0 +1,1 @@
+Start second-layer extraction of the 256 ZIP archives inside Audio, Main, Movies and packfiles. Verify each ZIP against the first-layer inventory; merge identical paths and preserve conflicts, duplicates, unsafe paths and unreadable archives without modifying source releases.
