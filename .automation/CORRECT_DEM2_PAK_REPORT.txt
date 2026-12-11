@@ -1,0 +1,1 @@
+Correct DEM2_PAK_CONFLICTS.csv to include only actual content conflicts, duplicate path entries, unsafe path rewrites and file-directory conflicts. Exclude the identical entries that were simply deduplicated. Recalculate the conflict CSV checksum and replace the two report assets in the existing PAK Release without rerunning PAK extraction.
