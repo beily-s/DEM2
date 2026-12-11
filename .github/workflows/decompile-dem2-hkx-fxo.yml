@@ -1,0 +1,96 @@
+name: Decompile Epic Mickey 2 HKX and FXO assets
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_HKX_FXO.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-hkx-fxo-decompilation
+  cancel-in-progress: false
+
+jobs:
+  decompile:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Validate conversion script
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python -m py_compile tools/decompile_dem2_hkx_fxo.py
+          Write-Host "Conversion script compiles."
+
+      - name: Download verified PAK extraction package and inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path hkx_fxo_input | Out-Null
+          gh release download dem2-pak-extracted-2026-12-10 --repo "$env:GITHUB_REPOSITORY" --dir hkx_fxo_input --pattern "DEM2_pakfiles_extracted.tar.gz.part*" --pattern "DEM2_PAK_ENTRIES.csv" --pattern "SHA256SUMS.txt"
+          Get-ChildItem hkx_fxo_input | Select-Object Name,Length
+          Get-PSDrive -Name C | Select-Object Used,Free
+
+      - name: Obtain pinned BlueThinner Lite v1.1.0 converters
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path vendor | Out-Null
+          git clone --depth 1 --branch v1.1.0 https://github.com/abso1utezer0/BlueThinnerLite.git vendor/BlueThinnerLite
+          git -C vendor/BlueThinnerLite rev-parse HEAD
+          if (!(Test-Path vendor/BlueThinnerLite/thirdparty/AssetCc2.exe)) { throw "AssetCc2.exe is missing." }
+          if (!(Test-Path vendor/BlueThinnerLite/thirdparty/DXDecompilerCmd.exe)) { throw "DXDecompilerCmd.exe is missing." }
+          Get-ChildItem vendor/BlueThinnerLite/thirdparty | Select-Object Name,Length
+
+      - name: Run preflight and decompile all HKX/HKB and FXO assets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python tools/decompile_dem2_hkx_fxo.py
+          if ($LASTEXITCODE -ne 0) { throw "HKX/FXO conversion script failed with exit code $LASTEXITCODE." }
+          Get-ChildItem recovery_output/hkx_fxo | Select-Object Name,Length
+
+      - name: Publish decompiled HKX XML and FXO source package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = "dem2-hkx-fxo-decompiled-2026-12-10"
+          $assets = Get-ChildItem recovery_output/hkx_fxo -File | ForEach-Object { $_.FullName }
+          gh release view $tag --repo "$env:GITHUB_REPOSITORY" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @assets --repo "$env:GITHUB_REPOSITORY" --clobber
+            gh release edit $tag --repo "$env:GITHUB_REPOSITORY" --title "DEM2 — HKX/HKB and FXO decompiled outputs" --notes-file recovery_output/hkx_fxo/DEM2_HKX_FXO_REPORT.md
+          } else {
+            gh release create $tag @assets --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --title "DEM2 — HKX/HKB and FXO decompiled outputs" --notes-file recovery_output/hkx_fxo/DEM2_HKX_FXO_REPORT.md
+          }
+
+      - name: Commit conversion inventories and reports
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          $changed = git status --porcelain -- recovery_output/hkx_fxo
+          if ($changed) {
+            git add recovery_output/hkx_fxo/DEM2_HKX_FXO_INVENTORY.csv recovery_output/hkx_fxo/DEM2_HKX_FXO_FAILURES.csv recovery_output/hkx_fxo/DEM2_HKX_FXO_PREFLIGHT.csv recovery_output/hkx_fxo/DEM2_HKX_FXO_SUMMARY.json recovery_output/hkx_fxo/DEM2_HKX_FXO_REPORT.md recovery_output/hkx_fxo/DEM2_hkx_fxo_join_parts.cmd recovery_output/hkx_fxo/SHA256SUMS.txt
+            git commit -m "Add HKX and FXO decompilation inventories and reports"
+            git push origin HEAD:recovery/dem2-extract-packaging
+          } else {
+            Write-Host "No report changes to commit."
+          }
