@@ -1,0 +1,7 @@
+﻿path,format,status,output_bytes,error
+characters/mickey/Mickey_Pencil_Collision.hkx,.hkx,PASS,275391,
+characters/oswald/animations/oswald_attack_boomerang_tpose.hkx,.hkx,PASS,105444,
+characters/oswald/animations/oswald_attack_boomerangCatch.hkx,.hkx,PASS,138609,
+shaders/bink.fxo,.fxo,PASS,2036,
+shaders/fx_simpleblend.fxo,.fxo,PASS,3291,
+shaders/gen3_char_beetleworx.fxo,.fxo,PASS,44498,

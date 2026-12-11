@@ -1,0 +1,76 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_release": "dem2-pak-extracted-2026-12-10",
+  "tool": "BlueThinner Lite",
+  "tool_version": "v1.1.0",
+  "tools": {
+    "hkx": "AssetCc2.exe input.hkx output.xml -x",
+    "fxo": "DXDecompilerCmd.exe input.fxo -O output.fx"
+  },
+  "expected": {
+    ".hkx": 5060,
+    ".fxo": 469
+  },
+  "converted": {
+    ".hkx": 4934,
+    ".fxo": 396
+  },
+  "failed": {
+    ".hkx": 126,
+    ".fxo": 73
+  },
+  "assets_expected": 5529,
+  "assets_converted": 5330,
+  "assets_failed": 199,
+  "source_bytes_processed": 176605052,
+  "output_bytes": 1390628908,
+  "preflight": [
+    {
+      "path": "characters/mickey/Mickey_Pencil_Collision.hkx",
+      "format": ".hkx",
+      "status": "PASS",
+      "output_bytes": 275391
+    },
+    {
+      "path": "characters/oswald/animations/oswald_attack_boomerang_tpose.hkx",
+      "format": ".hkx",
+      "status": "PASS",
+      "output_bytes": 105444
+    },
+    {
+      "path": "characters/oswald/animations/oswald_attack_boomerangCatch.hkx",
+      "format": ".hkx",
+      "status": "PASS",
+      "output_bytes": 138609
+    },
+    {
+      "path": "shaders/bink.fxo",
+      "format": ".fxo",
+      "status": "PASS",
+      "output_bytes": 2036
+    },
+    {
+      "path": "shaders/fx_simpleblend.fxo",
+      "format": ".fxo",
+      "status": "PASS",
+      "output_bytes": 3291
+    },
+    {
+      "path": "shaders/gen3_char_beetleworx.fxo",
+      "format": ".fxo",
+      "status": "PASS",
+      "output_bytes": 44498
+    }
+  ],
+  "output_package": {
+    "name": "DEM2_hkx_fxo_decompiled.tar.gz",
+    "size_bytes": 137105455,
+    "parts": [
+      {
+        "name": "DEM2_hkx_fxo_decompiled.tar.gz.part001",
+        "size_bytes": 137105455,
+        "sha256": "66186bdba791a070667537d70bbc59c64e7e55fbb712db52324781627a47c882"
+      }
+    ]
+  }
+}
