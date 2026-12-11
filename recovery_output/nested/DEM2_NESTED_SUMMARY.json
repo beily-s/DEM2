@@ -1,0 +1,72 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_release": "dem2-extracted-2026-12-10",
+  "outer_source_sha256": "1B8320739C4316730F6A7BC3A541D2E9A270A1D6E8C783E1A7F81511897C8B65",
+  "nested_zip_count": 256,
+  "nested_zip_bytes_verified": 5133603831,
+  "nested_files_indexed": 2529,
+  "nested_files_extracted": 2529,
+  "uncompressed_file_bytes_indexed": 6853718363,
+  "directory_entries": 292,
+  "unsafe_paths_rewritten": 0,
+  "unprocessed_archives_preserved": 0,
+  "merge": {
+    "identical_files_deduplicated": 0,
+    "conflicting_path_groups": 0,
+    "conflict_variants_preserved": 0,
+    "duplicate_entries_preserved": 0,
+    "file_directory_conflicts_preserved": 0
+  },
+  "categories": {
+    "Audio": {
+      "archives": 72,
+      "files": 711,
+      "directories": 77,
+      "uncompressed_bytes": 1475867961
+    },
+    "Main": {
+      "archives": 87,
+      "files": 868,
+      "directories": 118,
+      "uncompressed_bytes": 109719190
+    },
+    "Movies": {
+      "archives": 6,
+      "files": 40,
+      "directories": 6,
+      "uncompressed_bytes": 1982224588
+    },
+    "packfiles": {
+      "archives": 91,
+      "files": 910,
+      "directories": 91,
+      "uncompressed_bytes": 3285906624
+    }
+  },
+  "output_package": {
+    "name": "DEM2_nested_organized.tar.gz",
+    "size_bytes": 5133186492,
+    "parts": [
+      {
+        "name": "DEM2_nested_organized.tar.gz.part001",
+        "size_bytes": 1500000000,
+        "sha256": "be831b8d20af5a2df2e9554d97f1b3c1fba1c104c45f26700a31b517cd4e2549"
+      },
+      {
+        "name": "DEM2_nested_organized.tar.gz.part002",
+        "size_bytes": 1500000000,
+        "sha256": "460665754088526449c0a7fbf864183348e25f75f35303b0aa3855a45d3ec00b"
+      },
+      {
+        "name": "DEM2_nested_organized.tar.gz.part003",
+        "size_bytes": 1500000000,
+        "sha256": "a5e34c473eb100567c44d1eb0ea2954de45badd637e61d28ab0387b72f360ea6"
+      },
+      {
+        "name": "DEM2_nested_organized.tar.gz.part004",
+        "size_bytes": 633186492,
+        "sha256": "451abe9e3ac581caee4a09979f133e135d9580d40d0b584ba29c51876c70764a"
+      }
+    ]
+  }
+}
