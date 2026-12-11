@@ -27,7 +27,29 @@ from epicmickeylib.formats.scene import SceneFile  # noqa: E402
 from epicmickeylib.formats.dct import DCT  # noqa: E402
 from epicmickeylib.formats.collectible_database import CollectibleDatabase  # noqa: E402
 from epicmickeylib.formats.subtitle_file import SubtitleFile  # noqa: E402
-from epicmickeylib.internal.file_manipulator import EndianType  # noqa: E402
+from epicmickeylib.internal.file_manipulator import EndianType, FileManipulator  # noqa: E402
+
+
+def safe_r_str_null(self, encoding="utf-8"):
+    """Read a null-terminated string without allowing an EOF infinite loop."""
+    remaining = len(self.getbuffer()) - self.tell()
+    if remaining < 0:
+        raise EOFError("String read position is outside the input buffer")
+    maximum = min(remaining + 1, 16 * 1024 * 1024)
+    data = bytearray()
+    for _ in range(maximum):
+        char = self.read(1)
+        if char == b"\x00":
+            return data.decode(encoding, errors="backslashreplace")
+        if not char:
+            raise EOFError("Unterminated string reached end of file")
+        data.extend(char)
+    raise ValueError("Null-terminated string exceeds the 16 MiB safety limit")
+
+
+# Upstream v1.1.0 reader loops forever when read(1) returns b"" at EOF.
+# Patch the shared reader method before parsing any game assets.
+FileManipulator.r_str_null = safe_r_str_null
 
 ENDIAN = EndianType.LITTLE
 CATEGORIES = {
@@ -265,6 +287,14 @@ def main():
                     "error": f"{type(exc).__name__}: {exc}",
                 })
                 failure_counts[Path(path).suffix.lower()] += 1
+
+            processed_so_far = len(results) + len(failures)
+            if processed_so_far % 50 == 0:
+                print(
+                    f"Processed {processed_so_far}/{len(expected)} structured assets; "
+                    f"success={len(results)}, failed={len(failures)}",
+                    flush=True
+                )
 
     processed = sum(success_counts.values()) + sum(failure_counts.values())
     if processed != len(expected):
