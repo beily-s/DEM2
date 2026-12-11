@@ -1,0 +1,1 @@
+Start third-layer extraction of the 910 Epic Mickey 2 PC PAK containers. Validate each source PAK against the second-layer inventory, parse with BlueThinner Lite v1.1.0's format reader, extract internal files, deduplicate identical paths, preserve content conflicts and unsafe paths, and keep any parser failures as original PAK files. Do not modify source PAKs or earlier releases.
