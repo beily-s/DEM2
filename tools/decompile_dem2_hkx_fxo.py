@@ -97,9 +97,13 @@ def load_expected_entries(inventory_path: Path):
 
 def run_tool(command, cwd: Path):
     try:
+        normalized_command = [
+            str(x.resolve()) if isinstance(x, Path) else str(x)
+            for x in command
+        ]
         result = subprocess.run(
-            [str(x) for x in command],
-            cwd=str(cwd),
+            normalized_command,
+            cwd=str(cwd.resolve()),
             capture_output=True,
             text=True,
             errors="replace",
@@ -145,19 +149,23 @@ def convert_one(source: Path, relative_path: str, index: int, validate_only=Fals
     output_suffix = ".xml" if ext == ".hkx" else ".fx"
     output_path = TEMP / f"{index:06d}{output_suffix}"
     shutil.copyfile(source, input_path)
-    if ext == ".hkx":
-        convert_hkx(input_path, output_path)
-    elif ext == ".fxo":
-        convert_fxo(input_path, output_path)
-    else:
-        raise ValueError(f"Unsupported target extension: {ext}")
-    if validate_only:
-        return output_path
-    target_base = "decompiled/hkx_xml" if ext == ".hkx" else "decompiled/fxo_hlsl"
-    final_relative = f"{target_base}/{relative_path}{output_suffix}"
-    staged = STAGE / f"{index:06d}{output_suffix}"
-    shutil.copyfile(output_path, staged)
-    return staged, final_relative
+    try:
+        if ext == ".hkx":
+            convert_hkx(input_path, output_path)
+        elif ext == ".fxo":
+            convert_fxo(input_path, output_path)
+        else:
+            raise ValueError(f"Unsupported target extension: {ext}")
+        if validate_only:
+            return output_path
+        target_base = "decompiled/hkx_xml" if ext == ".hkx" else "decompiled/fxo_hlsl"
+        final_relative = f"{target_base}/{relative_path}{output_suffix}"
+        staged = STAGE / f"{index:06d}{output_suffix}"
+        shutil.copyfile(output_path, staged)
+        return staged, final_relative
+    finally:
+        input_path.unlink(missing_ok=True)
+        output_path.unlink(missing_ok=True)
 
 
 class SplitWriter:
