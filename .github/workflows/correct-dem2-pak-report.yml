@@ -1,0 +1,70 @@
+name: Correct DEM2 PAK conflict report
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/CORRECT_DEM2_PAK_REPORT.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-pak-report-correction
+  cancel-in-progress: false
+
+jobs:
+  correct-pak-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Download published PAK entry inventory and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pak_report_input
+          gh release download dem2-pak-extracted-2026-12-10 \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir pak_report_input \
+            --pattern "DEM2_PAK_ENTRIES.csv" \
+            --pattern "SHA256SUMS.txt"
+
+      - name: Rebuild conflict-only CSV and checksums
+        run: |
+          python -m py_compile tools/correct_dem2_pak_conflict_report.py
+          python tools/correct_dem2_pak_conflict_report.py
+
+      - name: Replace corrected report assets in the PAK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release upload dem2-pak-extracted-2026-12-10 \
+            recovery_output/pakfiles/DEM2_PAK_CONFLICTS.csv \
+            recovery_output/pakfiles/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
+
+      - name: Commit corrected report and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery_output/pakfiles/DEM2_PAK_CONFLICTS.csv recovery_output/pakfiles/SHA256SUMS.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Correct PAK conflicts report to omit identical deduplications"
+            git push origin HEAD:recovery/dem2-extract-packaging
+          fi
