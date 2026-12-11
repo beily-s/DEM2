@@ -1,0 +1,69 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_release": "dem2-nested-extracted-2026-12-10",
+  "source_nested_package_sha256": [
+    {
+      "name": "DEM2_nested_organized.tar.gz.part001",
+      "size_bytes": 1500000000,
+      "sha256": "be831b8d20af5a2df2e9554d97f1b3c1fba1c104c45f26700a31b517cd4e2549"
+    },
+    {
+      "name": "DEM2_nested_organized.tar.gz.part002",
+      "size_bytes": 1500000000,
+      "sha256": "460665754088526449c0a7fbf864183348e25f75f35303b0aa3855a45d3ec00b"
+    },
+    {
+      "name": "DEM2_nested_organized.tar.gz.part003",
+      "size_bytes": 1500000000,
+      "sha256": "a5e34c473eb100567c44d1eb0ea2954de45badd637e61d28ab0387b72f360ea6"
+    },
+    {
+      "name": "DEM2_nested_organized.tar.gz.part004",
+      "size_bytes": 633186492,
+      "sha256": "451abe9e3ac581caee4a09979f133e135d9580d40d0b584ba29c51876c70764a"
+    }
+  ],
+  "pak_tool": "BlueThinner Lite",
+  "pak_tool_version": "v1.1.0",
+  "pak_parser": "epicmickeylib.formats.packfile.Packfile.from_binary",
+  "pak_count": 910,
+  "pak_source_bytes": 3285906624,
+  "pak_entry_count": 52492,
+  "pak_extracted_entries": 29881,
+  "pak_uncompressed_entry_bytes": 3283478881,
+  "file_type_counts": {
+    "BSQ": 2026,
+    "CHK": 2755,
+    "GFX": 28,
+    "HKB": 9022,
+    "HKP": 153,
+    "HKW": 343,
+    "HKX": 3731,
+    "IGCX": 978,
+    "KF": 1463,
+    "KFM": 1463,
+    "LIT": 168,
+    "NIF": 22814,
+    "[empty]": 7548
+  },
+  "merge": {
+    "identical_entries_deduplicated": 22611,
+    "conflicting_path_groups": 44,
+    "conflict_variants_preserved": 126,
+    "unsafe_paths_rewritten": 0,
+    "file_directory_conflicts_preserved": 0,
+    "unprocessed_paks_preserved": 0
+  },
+  "paks_preserved_unprocessed": 0,
+  "output_package": {
+    "name": "DEM2_pakfiles_extracted.tar.gz",
+    "size_bytes": 1132612195,
+    "parts": [
+      {
+        "name": "DEM2_pakfiles_extracted.tar.gz.part001",
+        "size_bytes": 1132612195,
+        "sha256": "2971e8021a8296f4f11cd36427f1544c594da0cdeb398ab0368696b8e5ded5e3"
+      }
+    ]
+  }
+}
