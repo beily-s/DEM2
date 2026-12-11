@@ -1,0 +1,1 @@
+Restart structured asset conversion using the patched BlueThinner FileManipulator.r_str_null implementation. Cancel run 48706761782 if still active, require its closure, then validate source hashes and convert .bin/.sub/.clb/.hkw with progress logging and bounded null-terminated string reads.
