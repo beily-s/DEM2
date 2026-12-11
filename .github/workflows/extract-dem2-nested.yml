@@ -1,0 +1,89 @@
+name: Extract and merge nested DEM2 ZIP archives
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_NESTED.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-nested-archive-recovery
+  cancel-in-progress: false
+
+jobs:
+  nested-extract-and-merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Validate nested extraction script
+        run: python -m py_compile tools/extract_dem2_nested_archives.py
+
+      - name: Download verified outer extraction package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p nested_input
+          gh release download dem2-extracted-2026-12-10 \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir nested_input \
+            --pattern "DEM2_extracted.tar.gz.part*" \
+            --pattern "DEM2_inventory.csv" \
+            --pattern "DEM2_summary.json" \
+            --pattern "SHA256SUMS.txt"
+          ls -lh nested_input
+
+      - name: Extract all inner ZIPs, merge common paths, and preserve conflicts
+        run: python tools/extract_dem2_nested_archives.py
+
+      - name: Publish nested organized package and reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="dem2-nested-extracted-2026-12-10"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" recovery_output/nested/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "DEM2 — nested archives extracted and merged" \
+              --notes-file recovery_output/nested/DEM2_NESTED_EXTRACTION_REPORT.md
+          else
+            gh release create "$TAG" recovery_output/nested/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "DEM2 — nested archives extracted and merged" \
+              --notes-file recovery_output/nested/DEM2_NESTED_EXTRACTION_REPORT.md
+          fi
+
+      - name: Commit nested inventories and reports to recovery branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            recovery_output/nested/DEM2_NESTED_ARCHIVES.csv \
+            recovery_output/nested/DEM2_NESTED_INVENTORY.csv \
+            recovery_output/nested/DEM2_NESTED_CONFLICTS.csv \
+            recovery_output/nested/DEM2_NESTED_SUMMARY.json \
+            recovery_output/nested/DEM2_NESTED_EXTRACTION_REPORT.md \
+            recovery_output/nested/DEM2_nested_join_parts.cmd \
+            recovery_output/nested/SHA256SUMS.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Add recursive DEM2 archive extraction inventories and reports"
+            git push origin HEAD:recovery/dem2-extract-packaging
+          fi
