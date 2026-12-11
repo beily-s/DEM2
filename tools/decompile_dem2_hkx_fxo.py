@@ -21,7 +21,7 @@ WORK = Path("hkx_fxo_work")
 TEMP = WORK / "temp"
 STAGE = WORK / "staging"
 OUT = Path("recovery_output/hkx_fxo")
-TOOL_ROOT = Path("vendor/BlueThinnerLite")
+TOOL_ROOT = Path(os.environ.get("BLUETHINNER_HOME", "vendor/BlueThinnerLite"))
 THIRD_PARTY = TOOL_ROOT / "thirdparty"
 TOOL_TAG = "v1.1.0"
 SOURCE_TAG = "dem2-pak-extracted-2026-12-10"
@@ -31,8 +31,8 @@ TARGET_EXTENSIONS = {".hkx", ".fxo"}
 EXPECTED_COUNTS = {".hkx": 5060, ".fxo": 469}
 TIMEOUT_SECONDS = 180
 
-ASSETCC = THIRD_PARTY / "AssetCc2.exe"
-DXDECOMPILER = THIRD_PARTY / "DXDecompilerCmd.exe"
+ASSETCC: Path | None = None
+DXDECOMPILER: Path | None = None
 
 
 def sha_file(path: Path) -> str:
@@ -225,6 +225,24 @@ def main():
     TEMP.mkdir(parents=True, exist_ok=True)
     STAGE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
+
+    # The GitHub source tag predates the external converters. Use the official
+    # v1.1.0 release bundle and locate the executables inside that package.
+    global ASSETCC, DXDECOMPILER, THIRD_PARTY
+    matches_assetcc = list(TOOL_ROOT.rglob("AssetCc2.exe"))
+    matches_dx = list(TOOL_ROOT.rglob("DXDecompilerCmd.exe"))
+    if len(matches_assetcc) != 1 or len(matches_dx) != 1:
+        raise FileNotFoundError(
+            f"Expected one AssetCc2.exe and one DXDecompilerCmd.exe under {TOOL_ROOT}; "
+            f"found {len(matches_assetcc)} and {len(matches_dx)}"
+        )
+    ASSETCC = matches_assetcc[0]
+    DXDECOMPILER = matches_dx[0]
+    THIRD_PARTY = ASSETCC.parent
+    if not (THIRD_PARTY / "DXDecompiler.dll").is_file():
+        raise FileNotFoundError("DXDecompiler.dll missing beside DXDecompilerCmd.exe")
+    print(f"AssetCc2: {ASSETCC}", flush=True)
+    print(f"DXDecompilerCmd: {DXDECOMPILER}", flush=True)
 
     package = INPUT / SOURCE_PACKAGE
     inventory = INPUT / "DEM2_PAK_ENTRIES.csv"
