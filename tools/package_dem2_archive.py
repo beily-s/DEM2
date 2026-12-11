@@ -16,7 +16,6 @@ from pathlib import Path
 
 BASE = "DEMversion2_Paquetes_20261124_214748"
 FOLDER = Path(BASE)
-OUTPUT_ZIP = FOLDER / f"{BASE}.zip"
 EXPECTED_SIZE = 5_128_441_156
 EXPECTED_SHA256 = "1B8320739C4316730F6A7BC3A541D2E9A270A1D6E8C783E1A7F81511897C8B65"
 MAX_PART = 1_500_000_000
@@ -35,39 +34,136 @@ def parse_pointer(path: Path):
 def lfs_object(oid: str) -> Path:
     return Path(".git/lfs/objects") / oid[:2] / oid[2:4] / oid
 
-def reconstruct():
+class ConcatReader:
+    """Seekable read-only view over ordered LFS object files; creates no 5.1 GB ZIP copy."""
+    def __init__(self, paths):
+        self.files = []
+        self.sizes = []
+        self.offsets = []
+        self.position = 0
+        self.total = 0
+        try:
+            for path in paths:
+                self.offsets.append(self.total)
+                size = path.stat().st_size
+                self.sizes.append(size)
+                self.total += size
+                self.files.append(path.open("rb"))
+        except Exception:
+            self.close()
+            raise
+
+    def seekable(self):
+        return True
+
+    def readable(self):
+        return True
+
+    def tell(self):
+        return self.position
+
+    def seek(self, offset, whence=0):
+        if whence == 0:
+            target = offset
+        elif whence == 1:
+            target = self.position + offset
+        elif whence == 2:
+            target = self.total + offset
+        else:
+            raise ValueError(f"Invalid whence: {whence}")
+        if target < 0:
+            raise ValueError("Negative seek position")
+        self.position = target
+        return self.position
+
+    def read(self, size=-1):
+        if size is None or size < 0:
+            size = max(0, self.total - self.position)
+        else:
+            size = min(size, max(0, self.total - self.position))
+        if size == 0:
+            return b""
+
+        from bisect import bisect_right
+        chunks = []
+        remaining = size
+        while remaining > 0:
+            index = bisect_right(self.offsets, self.position) - 1
+            if index < 0 or index >= len(self.files):
+                break
+            local_offset = self.position - self.offsets[index]
+            available = self.sizes[index] - local_offset
+            if available <= 0:
+                break
+            self.files[index].seek(local_offset)
+            block = self.files[index].read(min(remaining, available))
+            if not block:
+                break
+            chunks.append(block)
+            self.position += len(block)
+            remaining -= len(block)
+        return b"".join(chunks)
+
+    def close(self):
+        for stream in getattr(self, "files", []):
+            try:
+                stream.close()
+            except Exception:
+                pass
+        self.files = []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+
+
+def verify_lfs_objects():
     whole = hashlib.sha256()
     written_total = 0
-    with OUTPUT_ZIP.open("xb") as out:
-        for i, name in enumerate(PARTS, 1):
-            pointer_path = FOLDER / name
-            oid, expected_size = parse_pointer(pointer_path)
-            obj = lfs_object(oid)
-            if not obj.is_file():
-                raise FileNotFoundError(f"Git LFS object missing: {oid}")
-            if obj.stat().st_size != expected_size:
-                raise RuntimeError(f"Wrong LFS object size for part {i}: {obj.stat().st_size} != {expected_size}")
-            part_hash = hashlib.sha256()
-            part_written = 0
-            print(f"Reconstructing part {i}/4: {name}", flush=True)
-            with obj.open("rb") as src:
-                for block in iter(lambda: src.read(8 * 1024 * 1024), b""):
-                    out.write(block)
-                    part_hash.update(block)
-                    whole.update(block)
-                    part_written += len(block)
-                    written_total += len(block)
-            if part_written != expected_size or part_hash.hexdigest() != oid:
-                raise RuntimeError(f"LFS integrity check failed for fragment {i}")
-            # The verified LFS object is no longer needed after its bytes are appended.
-            obj.unlink()
+    objects = []
+    expected_part_sizes = [1_500_000_000, 1_500_000_000, 1_500_000_000, 628_441_156]
+
+    for i, name in enumerate(PARTS, 1):
+        pointer_path = FOLDER / name
+        oid, expected_size = parse_pointer(pointer_path)
+        if expected_size != expected_part_sizes[i - 1]:
+            raise RuntimeError(
+                f"Unexpected pointer size for part {i}: {expected_size} != {expected_part_sizes[i - 1]}"
+            )
+        obj = lfs_object(oid)
+        if not obj.is_file():
+            raise FileNotFoundError(f"Git LFS object missing: {oid}")
+        if obj.stat().st_size != expected_size:
+            raise RuntimeError(f"Wrong LFS object size for part {i}: {obj.stat().st_size} != {expected_size}")
+
+        part_hash = hashlib.sha256()
+        part_written = 0
+        print(f"Verifying LFS object {i}/4: {name}", flush=True)
+        with obj.open("rb") as src:
+            for block in iter(lambda: src.read(8 * 1024 * 1024), b""):
+                part_hash.update(block)
+                whole.update(block)
+                part_written += len(block)
+                written_total += len(block)
+
+        if part_written != expected_size or part_hash.hexdigest() != oid:
+            raise RuntimeError(f"LFS integrity check failed for fragment {i}")
+        objects.append(obj)
+
     actual_sha = whole.hexdigest().upper()
     if written_total != EXPECTED_SIZE:
-        raise RuntimeError(f"Reconstructed size mismatch: {written_total} != {EXPECTED_SIZE}")
+        raise RuntimeError(f"Combined size mismatch: {written_total} != {EXPECTED_SIZE}")
     if actual_sha != EXPECTED_SHA256:
-        raise RuntimeError(f"Reconstructed SHA-256 mismatch: {actual_sha}")
-    print(f"Original archive verified: {written_total:,} bytes, SHA-256 {actual_sha}", flush=True)
-    return actual_sha
+        raise RuntimeError(f"Combined SHA-256 mismatch: {actual_sha}")
+
+    print(
+        f"Original ZIP bytes verified across four LFS objects: {written_total:,} bytes, SHA-256 {actual_sha}",
+        flush=True
+    )
+    return objects
+
 
 def safe_path(raw: str):
     name = raw.replace("\\", "/")
@@ -140,7 +236,7 @@ class HashingReader:
         self.count += len(block)
         return block
 
-def make_tar_package():
+def make_tar_package(archive_source):
     inventory_path = OUT / "DEM2_inventory.csv"
     summary_roots = defaultdict(int)
     duplicate_counts = defaultdict(int)
@@ -149,7 +245,7 @@ def make_tar_package():
     total_uncompressed = 0
     unsafe_paths = []
     writer = SplitWriter(OUT / "DEM2_extracted.tar.gz", MAX_PART)
-    with zipfile.ZipFile(OUTPUT_ZIP, "r", allowZip64=True) as archive, inventory_path.open("w", newline="", encoding="utf-8-sig") as csvfile:
+    with zipfile.ZipFile(archive_source, "r", allowZip64=True) as archive, inventory_path.open("w", newline="", encoding="utf-8-sig") as csvfile:
         csvw = csv.writer(csvfile)
         csvw.writerow(["entry_index", "path", "kind", "size_bytes", "compressed_bytes", "crc32", "sha256", "status"])
         try:
@@ -226,11 +322,10 @@ def main():
     for name in PARTS:
         if not (FOLDER / name).is_file():
             raise FileNotFoundError(f"Missing pointer: {FOLDER / name}")
-    reconstruct()
-    if not zipfile.is_zipfile(OUTPUT_ZIP):
-        raise RuntimeError("Reconstructed file does not have a valid ZIP central directory")
-    result = make_tar_package()
-    OUTPUT_ZIP.unlink()
+    lfs_objects = verify_lfs_objects()
+    # zipfile seeks directly across the ordered LFS objects; no reconstructed ZIP copy is written.
+    with ConcatReader(lfs_objects) as source:
+        result = make_tar_package(source)
     report = {
         "repository": "beily-s/DEM2",
         "source_archive": f"{BASE}.zip",
@@ -239,8 +334,8 @@ def main():
         "contents": result,
         "notes": [
             "The four original Git LFS fragments and their remote pointers were not modified.",
-            "The original ZIP was reconstructed from the verified LFS object bytes.",
-            "The archive was streamed into split tar.gz output parts; no full uncompressed tree was written to runner disk.",
+            "The original ZIP was verified and read through a seekable virtual concatenation of the four LFS objects; no full ZIP copy was written to runner disk.",
+            "The archive contents were streamed into split tar.gz output parts; neither a reconstructed ZIP copy nor a full uncompressed directory tree was written to runner disk.",
             "Unsafe paths were excluded; repeated paths were renamed under _DUPLICATE_ENTRIES/ to avoid overwrites.",
             "ZIP member bytes were read and CRC-checked while their SHA-256 values were recorded."
         ]
