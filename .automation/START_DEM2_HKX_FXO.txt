@@ -1,1 +1,1 @@
-Start Windows conversion of all verified HKX/HKB and FXO resources extracted from the 910 Epic Mickey 2 PC PAKs. Preflight AssetCc2 and DXDecompilerCmd on representative samples first. Only accept non-empty valid XML/FX outputs. Preserve binary originals and record any conversion failures.
+RETRY: acquire official BlueThinner Lite v1.1.0 release bundle, not the older source tag. Preflight AssetCc2 and DXDecompilerCmd on samples before processing all HKX/HKB and FXO resources. Preserve binaries and record failures.
