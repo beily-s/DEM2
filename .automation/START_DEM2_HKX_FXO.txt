@@ -1,1 +1,1 @@
-RETRY: acquire official BlueThinner Lite v1.1.0 release bundle, not the older source tag. Preflight AssetCc2 and DXDecompilerCmd on samples before processing all HKX/HKB and FXO resources. Preserve binaries and record failures.
+RETRY: converter arguments now resolve to absolute paths before launching processes from the tool directory; temporary files are cleaned per conversion. Verify preflight on 3 HKX and 3 FXO files, then process full batch.
