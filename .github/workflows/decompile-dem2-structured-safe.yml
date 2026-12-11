@@ -1,0 +1,121 @@
+name: Safe structured conversion for Epic Mickey 2
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_STRUCTURED_SAFE.txt
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: dem2-structured-decompilation-safe
+  cancel-in-progress: false
+
+jobs:
+  safe-decompile-structured-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout recovery branch with bounded string reader patch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Cancel prior conversion run that used an unbounded upstream string reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          OLD_RUN="48706761782"
+          OLD_STATUS="$(gh run view "$OLD_RUN" --repo "$GITHUB_REPOSITORY" --json status --jq .status 2>/dev/null || echo unknown)"
+          if [[ "$OLD_STATUS" != "completed" ]]; then
+            gh run cancel "$OLD_RUN" --repo "$GITHUB_REPOSITORY" || true
+            for attempt in $(seq 1 60); do
+              OLD_STATUS="$(gh run view "$OLD_RUN" --repo "$GITHUB_REPOSITORY" --json status --jq .status 2>/dev/null || echo unknown)"
+              if [[ "$OLD_STATUS" == "completed" ]]; then
+                break
+              fi
+              sleep 2
+            done
+          fi
+          if [[ "$OLD_STATUS" != "completed" ]]; then
+            echo "Previous run is still active; refusing to start a duplicate full-package conversion."
+            exit 1
+          fi
+          echo "Previous conversion run is closed."
+
+      - name: Validate patched conversion script
+        run: python -m py_compile tools/decompile_dem2_structured_assets.py
+
+      - name: Download verified PAK extraction package and inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p structured_input
+          gh release download dem2-pak-extracted-2026-12-10 \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir structured_input \
+            --pattern "DEM2_pakfiles_extracted.tar.gz.part*" \
+            --pattern "DEM2_PAK_ENTRIES.csv" \
+            --pattern "SHA256SUMS.txt"
+          df -h .
+
+      - name: Obtain pinned BlueThinner Lite format library
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p vendor
+          git clone --depth 1 --branch v1.1.0 \
+            https://github.com/abso1utezer0/BlueThinnerLite.git \
+            vendor/BlueThinnerLite
+          test -f vendor/BlueThinnerLite/epicmickeylib/formats/scene.py
+
+      - name: Convert supported assets with bounded string reads and progress logging
+        run: python tools/decompile_dem2_structured_assets.py
+
+      - name: Publish readable JSON/XML/text package and reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="dem2-structured-readable-2026-12-10"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" recovery_output/structured/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "DEM2 — structured assets converted to readable text" \
+              --notes-file recovery_output/structured/DEM2_STRUCTURED_DECOMPILATION_REPORT.md
+          else
+            gh release create "$TAG" recovery_output/structured/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "DEM2 — structured assets converted to readable text" \
+              --notes-file recovery_output/structured/DEM2_STRUCTURED_DECOMPILATION_REPORT.md
+          fi
+
+      - name: Commit conversion inventory and report to recovery branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            recovery_output/structured/DEM2_STRUCTURED_DECOMPILATION.csv \
+            recovery_output/structured/DEM2_STRUCTURED_SUMMARY.json \
+            recovery_output/structured/DEM2_STRUCTURED_DECOMPILATION_REPORT.md \
+            recovery_output/structured/DEM2_structured_join_parts.cmd \
+            recovery_output/structured/SHA256SUMS.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Add bounded structured asset conversion results"
+            git push origin HEAD:recovery/dem2-extract-packaging
+          fi
