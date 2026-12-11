@@ -606,7 +606,6 @@ def main():
         [r for r in records if r["status"] in (
             "CONTENT_CONFLICT_PRESERVED", "DUPLICATE_PATH_PRESERVED",
             "FILE_DIRECTORY_PATH_CONFLICT_PRESERVED", "UNSAFE_PATH_REWRITTEN",
-            "IDENTICAL_CONTENT_DEDUPLICATED", "IDENTICAL_CONFLICT_VARIANT_DEDUPLICATED",
         )],
     )
 
