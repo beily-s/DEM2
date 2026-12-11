@@ -35,7 +35,7 @@ jobs:
           git lfs fetch origin main
           df -h .
 
-      - name: Reconstruct original ZIP and stream extracted contents into release parts
+      - name: Verify source ZIP through virtual LFS concatenation and stream contents into release parts
         run: python tools/package_dem2_archive.py
 
       - name: Publish extracted package and integrity reports
@@ -45,11 +45,18 @@ jobs:
         run: |
           set -euo pipefail
           TAG="dem2-extracted-2026-12-10"
-          gh release create "$TAG" recovery_output/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "DEM2 — extracted and verified contents" \
-            --notes-file recovery_output/DEM2_EXTRACTION_REPORT.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" recovery_output/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "DEM2 — extracted and verified contents" \
+              --notes-file recovery_output/DEM2_EXTRACTION_REPORT.md
+          else
+            gh release create "$TAG" recovery_output/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "DEM2 — extracted and verified contents" \
+              --notes-file recovery_output/DEM2_EXTRACTION_REPORT.md
+          fi
 
       - name: Save inventory and extraction report in the recovery branch
         shell: bash
@@ -58,5 +65,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add recovery_output/DEM2_inventory.csv recovery_output/DEM2_summary.json recovery_output/DEM2_EXTRACTION_REPORT.md recovery_output/DEM2_join_parts.cmd recovery_output/SHA256SUMS.txt
-          git commit -m "Add verified DEM2 extraction inventory and report"
-          git push origin HEAD:recovery/dem2-extract-packaging
+          if ! git diff --cached --quiet; then
+            git commit -m "Add verified DEM2 extraction inventory and report"
+            git push origin HEAD:recovery/dem2-extract-packaging
+          fi
