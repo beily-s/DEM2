@@ -1,0 +1,101 @@
+name: Extract Epic Mickey 2 PAK packfiles
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_PAK_EXTRACTION.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-pakfile-recovery
+  cancel-in-progress: false
+
+jobs:
+  extract-pakfiles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Validate extraction script
+        run: python -m py_compile tools/extract_dem2_pakfiles.py
+
+      - name: Download verified second-layer package and inventories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pak_input
+          gh release download dem2-nested-extracted-2026-12-10 \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir pak_input \
+            --pattern "DEM2_nested_organized.tar.gz.part*" \
+            --pattern "DEM2_NESTED_INVENTORY.csv" \
+            --pattern "DEM2_NESTED_SUMMARY.json" \
+            --pattern "SHA256SUMS.txt"
+          ls -lh pak_input
+          df -h .
+
+      - name: Obtain pinned BlueThinner Lite PAK parser
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p vendor
+          git clone --depth 1 --branch v1.1.0 \
+            https://github.com/abso1utezer0/BlueThinnerLite.git \
+            vendor/BlueThinnerLite
+          git -C vendor/BlueThinnerLite rev-parse HEAD
+          test -f vendor/BlueThinnerLite/epicmickeylib/formats/packfile.py
+
+      - name: Parse all 910 PAK containers and extract internal files
+        run: python tools/extract_dem2_pakfiles.py
+
+      - name: Publish extracted packfile package and reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="dem2-pak-extracted-2026-12-10"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" recovery_output/pakfiles/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "DEM2 — PAK containers extracted" \
+              --notes-file recovery_output/pakfiles/DEM2_PAK_EXTRACTION_REPORT.md
+          else
+            gh release create "$TAG" recovery_output/pakfiles/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "DEM2 — PAK containers extracted" \
+              --notes-file recovery_output/pakfiles/DEM2_PAK_EXTRACTION_REPORT.md
+          fi
+
+      - name: Commit PAK inventories and reports to recovery branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            recovery_output/pakfiles/DEM2_PAK_ARCHIVES.csv \
+            recovery_output/pakfiles/DEM2_PAK_ENTRIES.csv \
+            recovery_output/pakfiles/DEM2_PAK_CONFLICTS.csv \
+            recovery_output/pakfiles/DEM2_PAK_SUMMARY.json \
+            recovery_output/pakfiles/DEM2_PAK_EXTRACTION_REPORT.md \
+            recovery_output/pakfiles/DEM2_pak_join_parts.cmd \
+            recovery_output/pakfiles/SHA256SUMS.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Add Epic Mickey 2 PAK extraction inventories and reports"
+            git push origin HEAD:recovery/dem2-extract-packaging
+          fi
