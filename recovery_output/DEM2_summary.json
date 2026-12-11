@@ -1,0 +1,31 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_archive": "DEMversion2_Paquetes_20261124_214748.zip",
+  "source_size_bytes": 5128441156,
+  "source_sha256": "1B8320739C4316730F6A7BC3A541D2E9A270A1D6E8C783E1A7F81511897C8B65",
+  "contents": {
+    "file_count": 258,
+    "directory_count": 5,
+    "uncompressed_file_bytes": 5133675741,
+    "tar_gz_bytes": 5128387507,
+    "package_parts": [
+      "DEM2_extracted.tar.gz.part001",
+      "DEM2_extracted.tar.gz.part002",
+      "DEM2_extracted.tar.gz.part003",
+      "DEM2_extracted.tar.gz.part004"
+    ],
+    "root_entries": {
+      "DEMversion2_Paquetes_20261124_214748": 263
+    },
+    "unsafe_paths": [],
+    "duplicate_path_groups": 0,
+    "inventory_csv": "DEM2_inventory.csv"
+  },
+  "notes": [
+    "The four original Git LFS fragments and their remote pointers were not modified.",
+    "The original ZIP was verified and read through a seekable virtual concatenation of the four LFS objects; no full ZIP copy was written to runner disk.",
+    "The archive contents were streamed into split tar.gz output parts; neither a reconstructed ZIP copy nor a full uncompressed directory tree was written to runner disk.",
+    "Unsafe paths were excluded; repeated paths were renamed under _DUPLICATE_ENTRIES/ to avoid overwrites.",
+    "ZIP member bytes were read and CRC-checked while their SHA-256 values were recorded."
+  ]
+}
