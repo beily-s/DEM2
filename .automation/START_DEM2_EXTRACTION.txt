@@ -1,1 +1,1 @@
-Start verified DEM2 extraction from the four existing LFS fragments. Use the seekable virtual ZIP reader so no reconstructed 5.13 GB copy is written. Preserve directories, validate member CRCs and SHA-256 values, split outputs below 1.5 GB, and publish the extraction report and checksums. Do not modify the source fragments.
+RETRY: fetch Git LFS objects referenced by checked-out HEAD, verify exact four-part concatenated hash, and stream ZIP entries to split TAR.GZ without creating a full ZIP copy.
