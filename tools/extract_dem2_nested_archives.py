@@ -594,6 +594,7 @@ def write_output_tar(archives, selected, directory_targets, report_text):
 def main():
     INPUT.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     parts = sorted(INPUT.glob("DEM2_extracted.tar.gz.part*"))
     if len(parts) != 4:
         raise RuntimeError(f"Expected four outer TAR.GZ parts, found {len(parts)}")
