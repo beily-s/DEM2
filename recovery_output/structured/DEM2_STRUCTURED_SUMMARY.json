@@ -1,0 +1,44 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_release": "dem2-pak-extracted-2026-12-10",
+  "source_package": "DEM2_pakfiles_extracted.tar.gz.part001",
+  "tool": "BlueThinner Lite",
+  "tool_version": "v1.1.0",
+  "endianness_for_PC_PAK": "little",
+  "expected_assets_by_extension": {
+    ".bin": 1297,
+    ".clb": 1,
+    ".hkw": 203,
+    ".sub": 36
+  },
+  "decompiled_assets_by_extension": {
+    ".bin": 1297,
+    ".hkw": 203,
+    ".sub": 36
+  },
+  "failed_assets_by_extension": {
+    ".clb": 1
+  },
+  "assets_expected": 1537,
+  "assets_converted_or_exported": 1536,
+  "assets_failed": 1,
+  "source_bytes_processed": 41993317,
+  "readable_output_bytes": 581234588,
+  "notes": [
+    "Original binary assets remain unchanged in the PAK extraction Release.",
+    "Scene .bin files were converted to JSON; .dct, .clb and .sub files were converted to XML; .hkw files were exported as UTF-8 text.",
+    "EM2 Lua bytecode, HKX/HKB, NIF and FXO are not included in this structured-text conversion and remain preserved as binaries for specialized processing.",
+    "Each generated sidecar has a source path and source SHA-256 in the inventory."
+  ],
+  "output_package": {
+    "name": "DEM2_structured_readable.tar.gz",
+    "size_bytes": 22289655,
+    "parts": [
+      {
+        "name": "DEM2_structured_readable.tar.gz.part001",
+        "size_bytes": 22289655,
+        "sha256": "0522a4f0de7a49c28bced983f0a1f39b41684d41603e1983be14035ea1771adb"
+      }
+    ]
+  }
+}
