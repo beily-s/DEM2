@@ -338,6 +338,7 @@ def main():
                     "source_pak": meta["source_pak"], "source_entry": meta["source_entry"],
                     "source_type": meta["type"], "output_path": output_path, "output_size": out_size,
                     "output_sha256": out_hash, "status": "DECOMPILED", "error": "",
+                    "_staged": str(staged),
                 })
             except Exception as exc:
                 failure_counts[ext] += 1
@@ -446,13 +447,8 @@ def main():
                 ti.mtime = 0
                 tf.addfile(ti)
             for row in successful:
-                staged = STAGE / Path(row["output_path"]).name
-                # Stage names are the sequence index and extension, so recover by path-independent lookup.
-                # The generated paths map to the original source in result order.
-                staged_matches = list(STAGE.glob(f"*{Path(row['output_path']).suffix}"))
-                # Resolve using the output hash; each successful stage file is unique by its SHA and size.
-                staged = next((p for p in staged_matches if p.stat().st_size == row["output_size"] and sha_file(p) == row["output_sha256"]), None)
-                if staged is None:
+                staged = Path(row["_staged"])
+                if not staged.is_file():
                     raise RuntimeError(f"Staged output missing: {row['output_path']}")
                 ti = tarfile.TarInfo(row["output_path"])
                 ti.size = staged.stat().st_size
