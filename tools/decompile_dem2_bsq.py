@@ -246,6 +246,41 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
                 "error": row.get("error", ""),
             })
 
+    failed_rows = [row for row in parser_rows if not (row.get("status") or "").startswith("PARSED_")]
+    failure_reason_counts: dict[str, int] = {}
+    failure_prefix_counts: dict[str, int] = {}
+    for row in failed_rows:
+        error = row.get("error") or "(no parser error recorded)"
+        failure_reason_counts[error] = failure_reason_counts.get(error, 0) + 1
+        byte_match = re.search(r"bytes: \\[([^\\]]+)\\]", error)
+        if "FromUtf8Error" in error and byte_match:
+            prefix = byte_match.group(1).split(",")[:3]
+            label = "FromUtf8Error bytes: [" + ", ".join(x.strip() for x in prefix) + (", …" if len(byte_match.group(1).split(",")) > 3 else "") + "]"
+        elif "FromUtf8Error" in error:
+            label = "FromUtf8Error (other byte sequence)"
+        else:
+            label = error.split(":", 1)[0]
+        failure_prefix_counts[label] = failure_prefix_counts.get(label, 0) + 1
+
+    failure_report_path = RECOVERY / "DEM2_BSQ_FAILURES.csv"
+    with failure_report_path.open("w", newline="", encoding="utf-8-sig") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=["source_path", "source_pak", "source_sha256", "source_size", "status", "error"],
+        )
+        writer.writeheader()
+        for row in failed_rows:
+            path = row.get("source_path", "")
+            source = entries[path]
+            writer.writerow({
+                "source_path": path,
+                "source_pak": source["source_pak"],
+                "source_sha256": source["sha256"],
+                "source_size": source["size"],
+                "status": row.get("status", ""),
+                "error": row.get("error", ""),
+            })
+
     parsed_count = sum(count for status, count in counts.items() if status.startswith("PARSED_"))
     roundtrip_ok = counts.get("PARSED_ROUNDTRIP_OK", 0)
     failed_count = len(entries) - parsed_count
@@ -269,6 +304,8 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
         "source_bytes_parsed": parsed_bytes,
         "readable_output_bytes": output_bytes,
         "status_counts": counts,
+        "failure_reason_counts": [{"reason": reason, "count": count} for reason, count in sorted(failure_reason_counts.items(), key=lambda item: (-item[1], item[0]))],
+        "failure_prefix_counts": failure_prefix_counts,
         "binary_source_policy": "Original .bsq files are hash-verified, read-only inputs and are never overwritten.",
         "output_policy": "Readable Rust Debug trees; no Lua source code is fabricated or inferred.",
     }
@@ -283,7 +320,7 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
         f"- Paths with .bsq extension: {source_extension_bsq_count:,}",
         f"- Type/extension discrepancies: {len(type_extension_mismatches):,}",
         f"- Unique extracted BSQ paths selected for parsing: {len(entries):,}",
-        f"- Source entries without a separate output path: {source_entry_count - len(entries):,}",
+        f"- Identical-content duplicates retained in source inventory: {source_status_counts.get('IDENTICAL_CONTENT_DEDUPLICATED', 0):,}",
         f"- Parsed into structured sequence objects: {parsed_count:,}",
         f"- Serializer/reparse checks passed: {roundtrip_ok:,}",
         f"- Parse/read failures: {failed_count:,}",
@@ -296,16 +333,45 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
         "",
         "Original PAK-extracted binary inputs remain unchanged. Failed files remain preserved in the original PAK extraction package. Custom Lua bytecode is not converted to fabricated Lua source.",
         "",
-        "## Status counts",
+        "## Inventory reconciliation",
+        "",
+        "| Check | Count |",
+        "|---|---:|",
+        f"| Source candidates (type or extension) | {source_entry_count:,} |",
+        f"| PAK type-tagged BSQ entries | {source_type_bsq_count:,} |",
+        f"| Paths ending in .bsq | {source_extension_bsq_count:,} |",
+        f"| Unique extracted paths | {len(entries):,} |",
+        f"| Identical-content deduplicated source entries | {source_status_counts.get('IDENTICAL_CONTENT_DEDUPLICATED', 0):,} |",
+        "",
+        "Type/extension discrepancy:",
+        "",
+    ]
+    for mismatch in type_extension_mismatches:
+        report.append(f"- `{mismatch['source_path']}`: type=`{mismatch['type'] or '[empty]'}`, status=`{mismatch['status']}`.")
+    report.extend([
+        "",
+        "## Parser results",
         "",
         "| Status | Files |",
         "|---|---:|",
-    ]
-    report.append("Type/extension mismatches are listed in the summary JSON for review.")
-    for status, count in sorted(source_status_counts.items()):
-        report.append(f"| Source: {status} | {count:,} |")
+    ])
     for status, count in sorted(counts.items()):
-        report.append(f"| Parser: {status} | {count:,} |")
+        report.append(f"| {status} | {count:,} |")
+    report.extend([
+        "",
+        "## Failure signatures",
+        "",
+        "| Signature | Files |",
+        "|---|---:|",
+    ])
+    for signature, count in sorted(failure_prefix_counts.items(), key=lambda item: (-item[1], item[0])):
+        report.append(f"| `{signature}` | {count:,} |")
+    report.extend([
+        "",
+        "The failure CSV records every file and exact parser error. UTF-8 decoding errors are parser failures, not proof that the source binaries are corrupt; investigate parser alignment, padding, and format coverage before changing or replacing any source asset.",
+        "",
+        "See `DEM2_BSQ_FAILURES.csv` for affected paths and exact errors.",
+    ])
     (RECOVERY / "DEM2_BSQ_REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")
 
     package = RECOVERY / "DEM2_BSQ_readable.tar.gz"
