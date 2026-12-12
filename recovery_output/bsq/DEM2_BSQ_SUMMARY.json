@@ -33,315 +33,315 @@
   },
   "failure_reason_counts": [
     {
-      "reason": "Invalid JPS string size at offset 240: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 240: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 12
     },
     {
-      "reason": "Invalid JPS string size at offset 244: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 244: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 5
     },
     {
-      "reason": "Invalid JPS string size at offset 276: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 276: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 4
     },
     {
-      "reason": "Invalid JPS string size at offset 384: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 384: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 4
     },
     {
-      "reason": "Invalid JPS string size at offset 280: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 280: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 300: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 300: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 308: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 308: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 392: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 392: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 456: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 456: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 472: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 472: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 544: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 544: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 552: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 552: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 556: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 556: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 3
     },
     {
-      "reason": "Invalid JPS string size at offset 1072: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1072: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 208: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 208: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 224: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 224: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 248: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 248: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 260: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 260: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 312: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 312: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 324: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 324: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 332: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 332: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 408: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 408: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 416: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 416: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 448: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 448: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 632: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 632: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 944: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 944: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 2
     },
     {
-      "reason": "Invalid JPS string size at offset 1028: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1028: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1132: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1132: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1152: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1152: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1368: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1368: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1376: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1376: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1424: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1424: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 144: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 144: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1488: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1488: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1592: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1592: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1708: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1708: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1840: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1840: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 1844: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 1844: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 252: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 252: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 256: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 256: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 2620: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 2620: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 264: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 264: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 272: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 272: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 284: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 284: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 2856: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 2856: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 288: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 288: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 296: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 296: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 304: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 304: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 328: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 328: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 336: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 336: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 340: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 340: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 348: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 348: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 352: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 352: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 360: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 360: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 368: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 368: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 380: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 380: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 432: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 432: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 436: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 436: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 464: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 464: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 476: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 476: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 496: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 496: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 504: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 504: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 528: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 528: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 532: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 532: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 536: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 536: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 540: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 540: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 588: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 588: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 624: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 624: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 636: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 636: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 700: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 700: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 732: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 732: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 736: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 736: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 772: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 772: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 780: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 780: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 820: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 820: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 904: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 904: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 928: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 928: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
-      "reason": "Invalid JPS string size at offset 932: size=0, text_length=0",
+      "reason": "Invalid JPS string size at offset 932: size=0, text_length=0; parser_trace=   0: std::backtrace_rs::backtrace::win64::trace |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\win64.rs:85 |    1: std::backtrace_rs::backtrace::trace_unsynchronized |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\..\\..\\backtrace\\src\\backtrace\\mod.rs:66 |    2: std::backtrace::Backtrace::create |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:331 |    3: std::backtrace::Backtrace::force_capture |              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\\src\\backtrace.rs:312 |    4: <epic_mickey_lib_rs::file_manipulator::FileManipulator>::r_str_jps |    5: <epic_mickey_lib_rs::sequence_file::Sequence>::unpack",
       "count": 1
     },
     {
