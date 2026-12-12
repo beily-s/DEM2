@@ -1,0 +1,3 @@
+DEM2 NIF header survey trigger
+Purpose: inventory and classify NIF headers using hash-verified PAK extraction sources.
+Policy: no conversion until format compatibility is proven.
