@@ -1,0 +1,32 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_release": "dem2-pak-extracted-2026-12-10",
+  "survey": "header-only NIF format census; no conversion",
+  "nif_type_tag_count": 22814,
+  "nif_extension_count": 22814,
+  "unique_extracted_nif_count": 14515,
+  "verified_nif_count": 14515,
+  "missing_nif_count": 0,
+  "source_status_counts": {
+    "EXTRACTED": 14515,
+    "IDENTICAL_CONTENT_DEDUPLICATED": 8299
+  },
+  "header_family_counts": {
+    "GAMEBRYO": 14515
+  },
+  "text_version_counts": {
+    "20.6.5.0": 14515
+  },
+  "binary_version_bytes_counts": {
+    "00050614": 14515
+  },
+  "size_bucket_counts": {
+    "1-16 KiB": 4445,
+    "256 KiB-1 MiB": 1652,
+    "16-256 KiB": 7962,
+    ">=1 MiB": 260,
+    "<1 KiB": 196
+  },
+  "source_integrity": "Every surveyed tar member matched the PAK inventory size and SHA-256.",
+  "conversion_policy": "No NIF conversion attempted pending format-compatibility evidence."
+}
