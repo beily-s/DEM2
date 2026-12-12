@@ -1,0 +1,72 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_release": "dem2-pak-extracted-2026-12-10",
+  "nif_type_tagged_count": 22814,
+  "unique_sample_count": 3,
+  "samples": [
+    "characters/_common/textures/envmaps/G3_Metal_Character_Chrome_ENV_tex.nif",
+    "characters/basherbeetleworx/basherBeetleworx.nif",
+    "characters/basherbeetleworx/textures/basherBeetleworxLonesomeManorNG_D_tex.nif"
+  ],
+  "pyffi_version": "2.2.3",
+  "pyffi_documented_game_version": "Epic Mickey 0x14060500",
+  "pyffi_documentation_match": true,
+  "parse_status_counts": {
+    "PARSE_FAILED": 3
+  },
+  "sample_results": [
+    {
+      "sample_path": "characters/_common/textures/envmaps/G3_Metal_Character_Chrome_ENV_tex.nif",
+      "source_path": "characters/_common/textures/envmaps/G3_Metal_Character_Chrome_ENV_tex.nif",
+      "pak_path": "packfiles/ost_center_main.pak",
+      "size": 11363,
+      "sha256": "c05f15cc483fbbb785c6373e1bfab2cf538e27008e7a1d895657a6bade76fcd2",
+      "hash_status": "HASH_OK",
+      "pyffi_version": "2.2.3",
+      "parser_status": "PARSE_FAILED",
+      "nif_version_hex": "",
+      "user_version": "",
+      "user_version_2": "",
+      "root_count": "",
+      "root_types": "",
+      "error_type": "ValueError",
+      "error": "string too long (0x08000000 at 0x0000008F)"
+    },
+    {
+      "sample_path": "characters/basherbeetleworx/basherBeetleworx.nif",
+      "source_path": "characters/basherbeetleworx/basherBeetleworx.nif",
+      "pak_path": "packfiles/ftl_floatgraveyard_3.pak",
+      "size": 292539,
+      "sha256": "0deeb2583d77df14ff7876f62de5440e40b3f0a02c6f3991296249a658361369",
+      "hash_status": "HASH_OK",
+      "pyffi_version": "2.2.3",
+      "parser_status": "PARSE_FAILED",
+      "nif_version_hex": "",
+      "user_version": "",
+      "user_version_2": "",
+      "root_count": "",
+      "root_types": "",
+      "error_type": "ValueError",
+      "error": "string too long (0x72656666 at 0x0000008F)"
+    },
+    {
+      "sample_path": "characters/basherbeetleworx/textures/basherBeetleworxLonesomeManorNG_D_tex.nif",
+      "source_path": "characters/basherbeetleworx/textures/basherBeetleworxLonesomeManorNG_D_tex.nif",
+      "pak_path": "packfiles/lmr_maddoctorattic_01a_visit1_shared.pak",
+      "size": 1398486,
+      "sha256": "10f300818e1c83f361f8e74446b10aa6f4b3f56ba5085b1f9d32c6b4c171981a",
+      "hash_status": "HASH_OK",
+      "pyffi_version": "2.2.3",
+      "parser_status": "PARSE_FAILED",
+      "nif_version_hex": "",
+      "user_version": "",
+      "user_version_2": "",
+      "root_count": "",
+      "root_types": "",
+      "error_type": "ValueError",
+      "error": "string too long (0xFFFFFFFF at 0x00000093)"
+    }
+  ],
+  "source_integrity": "All selected NIF files matched source PAK inventory size and SHA-256.",
+  "policy": "Read-only parse probe only. No NIF file is rewritten, converted, or optimized. Success on three samples does not prove full 14,515-file compatibility."
+}
