@@ -93,14 +93,14 @@ fn checked_vec_capacity(
     let count_offset = after_count.saturating_sub(4);
     let count_bytes = if after_count >= 4 {
         fm.move_pos(-4);
-        let bytes = [
+        // Four read_byte calls advance the cursor back to after_count.
+        // Do not seek forward again: that would skip the next four bytes.
+        [
             fm.read_byte(),
             fm.read_byte(),
             fm.read_byte(),
             fm.read_byte(),
-        ];
-        fm.move_pos(4);
-        bytes
+        ]
     } else {
         [0; 4]
     };
@@ -115,6 +115,24 @@ fn checked_vec_capacity(
         );
     }
     count as usize
+}
+
+#[cfg(test)]
+mod checked_vec_capacity_tests {
+    use super::{checked_vec_capacity, EndianType, FileManipulator, WriteMode};
+
+    #[test]
+    fn count_byte_diagnostics_preserve_stream_position() {
+        let data = vec![1, 0, 0, 0, 10, 11, 12, 13, 14, 15, 16, 17];
+        let mut fm = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
+        fm.seek(4);
+        let before = fm.tell();
+
+        let capacity = checked_vec_capacity(&mut fm, 1, "unit test", 4);
+
+        assert_eq!(capacity, 1);
+        assert_eq!(fm.tell(), before);
+    }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
