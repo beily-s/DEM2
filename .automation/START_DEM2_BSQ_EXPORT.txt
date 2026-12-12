@@ -14,3 +14,5 @@ Retry 4: run the DEM2-vendored length-aware JPS reader; rebase generated reports
 Retry 5: execute JPS reader unit tests and capture exact binary byte windows at each unresolved parser offset.
 
 Retry 6: capture Rust parser callstack for all remaining Invalid JPS string length cases; unit tests must still pass before extraction.
+
+Retry 7: include BSQ event tag, event offset, and base-string context in failures; retain original binary hashes and strict parsing.
