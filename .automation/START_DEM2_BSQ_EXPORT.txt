@@ -4,3 +4,5 @@ Parser: bloticle/epic-mickey-lib-rs pinned to 7171e1cf646393a7a92635f0aaf17b479b
 Purpose: export readable BSQ sequence structures without modifying original binaries.
 
 Retry 1: corrected PAK inventory field names and separate source-entry versus unique-output accounting.
+
+Retry 2: reconcile source entries by PAK type tag and filename extension, recording the single mismatch.
