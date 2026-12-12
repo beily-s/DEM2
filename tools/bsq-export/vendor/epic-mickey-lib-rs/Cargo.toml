@@ -1,0 +1,10 @@
+[package]
+name = "epic-mickey-lib-rs"
+version = "0.2.0-dem2.1"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "epic_mickey_lib_rs"
+path = "src/lib.rs"
