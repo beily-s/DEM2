@@ -2,3 +2,5 @@ DEM2 BSQ export trigger
 Source: verified dem2-pak-extracted-2026-12-10 PAK package.
 Parser: bloticle/epic-mickey-lib-rs pinned to 7171e1cf646393a7a92635f0aaf17b479b15e9ac.
 Purpose: export readable BSQ sequence structures without modifying original binaries.
+
+Retry 1: corrected PAK inventory field names and separate source-entry versus unique-output accounting.
