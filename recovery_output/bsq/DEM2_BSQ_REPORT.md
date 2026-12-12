@@ -43,8 +43,8 @@ Type/extension discrepancy:
 
 | Signature | Files |
 |---|---:|
-| `Invalid JPS string length header` | 130 |
-| `JPS string missing NUL terminator` | 1 |
+| `Invalid JPS string length header` | 129 |
+| `JPS string missing NUL terminator` | 2 |
 
 The failure CSV records every file and exact parser error. UTF-8 decoding errors are parser failures, not proof that the source binaries are corrupt; investigate parser alignment, padding, and format coverage before changing or replacing any source asset.
 
