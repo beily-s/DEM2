@@ -79,5 +79,7 @@ jobs:
             Write-Host "No BSQ inventory changes to commit."
           } else {
             git commit -m "Add verified BSQ sequence inspection export"
+            git fetch origin recovery/dem2-extract-packaging
+            git rebase FETCH_HEAD
             git push origin HEAD:recovery/dem2-extract-packaging
           }
