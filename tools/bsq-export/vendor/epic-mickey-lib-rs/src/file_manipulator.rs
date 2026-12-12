@@ -213,6 +213,21 @@ impl FileManipulator {
         let start = self.tell();
         let size = self.r_u8() as usize;
         let text_length = self.r_u8() as usize;
+
+        // Some game-produced nested Branch sequences encode a null JPS
+        // string as a zero-size/zero-length four-byte record. The two
+        // remaining bytes are alignment fill (observed as 0xCD 0xCD).
+        if size == 0 && text_length == 0 {
+            let padding = [self.read_byte(), self.read_byte()];
+            if padding.iter().any(|byte| *byte != 0x00 && *byte != 0xCD) {
+                panic!(
+                    "Invalid zero-size JPS string padding at offset {}: {:02X?}",
+                    start, padding
+                );
+            }
+            return String::new();
+        }
+
         let stored_text_length = if text_length == 0 { 1 } else { text_length };
 
         if size < 2 + stored_text_length {
@@ -545,6 +560,16 @@ mod dem2_jps_string_tests {
     fn reads_empty_jps_string_with_nonzero_padding() {
         // The writer emits one NUL for an empty string, then one padding byte.
         let data = vec![4, 0, 0, 0xCD];
+        let mut reader = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
+
+        assert_eq!(reader.r_str_jps(), "");
+        assert_eq!(reader.tell(), 4);
+    }
+
+    #[test]
+    fn reads_zero_size_empty_jps_string_with_cd_padding() {
+        // Game-produced Branch sequence records can use 00 00 CD CD.
+        let data = vec![0, 0, 0xCD, 0xCD];
         let mut reader = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
 
         assert_eq!(reader.r_str_jps(), "");
