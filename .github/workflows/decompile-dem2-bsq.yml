@@ -63,6 +63,7 @@ jobs:
             recovery_output/bsq/DEM2_BSQ_INVENTORY.csv
             recovery_output/bsq/DEM2_BSQ_SUMMARY.json
             recovery_output/bsq/DEM2_BSQ_REPORT.md
+            recovery_output/bsq/DEM2_BSQ_FAILURES.csv
             recovery_output/bsq/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
@@ -73,7 +74,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add recovery_output/bsq/DEM2_BSQ_INVENTORY.csv recovery_output/bsq/DEM2_BSQ_SUMMARY.json recovery_output/bsq/DEM2_BSQ_REPORT.md recovery_output/bsq/SHA256SUMS.txt
+          git add recovery_output/bsq/DEM2_BSQ_INVENTORY.csv recovery_output/bsq/DEM2_BSQ_SUMMARY.json recovery_output/bsq/DEM2_BSQ_REPORT.md recovery_output/bsq/DEM2_BSQ_FAILURES.csv recovery_output/bsq/DEM2_BSQ_readable.tar.gz recovery_output/bsq/SHA256SUMS.txt
           if (git diff --cached --quiet) {
             Write-Host "No BSQ inventory changes to commit."
           } else {
