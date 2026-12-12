@@ -16,3 +16,5 @@ Retry 5: execute JPS reader unit tests and capture exact binary byte windows at 
 Retry 6: capture Rust parser callstack for all remaining Invalid JPS string length cases; unit tests must still pass before extraction.
 
 Retry 7: include BSQ event tag, event offset, and base-string context in failures; retain original binary hashes and strict parsing.
+
+Retry 8: test zero-size empty JPS records encoded as 00 00 CD CD; preserve strict padding validation and Branch event context.
