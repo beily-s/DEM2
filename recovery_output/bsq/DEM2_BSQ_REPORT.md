@@ -6,11 +6,11 @@
 - Type/extension discrepancies: 1
 - Unique extracted BSQ paths selected for parsing: 1,841
 - Identical-content duplicates retained in source inventory: 186
-- Parsed into structured sequence objects: 62
-- Serializer/reparse checks passed: 13
-- Parse/read failures: 1,779
-- Source bytes parsed: 13,992
-- Readable output bytes: 33,483
+- Parsed into structured sequence objects: 1,710
+- Serializer/reparse checks passed: 1,710
+- Parse/read failures: 131
+- Source bytes parsed: 871,880
+- Readable output bytes: 4,053,156
 
 Parser: epic-mickey-lib-rs at revision 7171e1cf646393a7a92635f0aaf17b479b15e9ac, with the DEM2 local patch: DEM2 local r_str_jps explicit-length reader patch.
 
@@ -36,20 +36,16 @@ Type/extension discrepancy:
 
 | Status | Files |
 |---|---:|
-| PARSED_ROUNDTRIP_OK | 13 |
-| PARSED_ROUNDTRIP_REVIEW | 49 |
-| PARSE_ERROR | 28 |
-| PARSE_PANIC | 1,751 |
+| PARSED_ROUNDTRIP_OK | 1,710 |
+| PARSE_PANIC | 131 |
 
 ## Failure signatures
 
 | Signature | Files |
 |---|---:|
-| `BSQ event body parse failed` | 1,349 |
-| `JPS string missing NUL terminator` | 179 |
-| `Invalid JPS string length header` | 170 |
-| `BSQ event base-string parse failed` | 53 |
-| `Unknown sequence event type` | 28 |
+| `BSQ event body parse failed` | 117 |
+| `JPS string missing NUL terminator` | 11 |
+| `Invalid JPS string length header` | 3 |
 
 The failure CSV records every file and exact parser error. UTF-8 decoding errors are parser failures, not proof that the source binaries are corrupt; investigate parser alignment, padding, and format coverage before changing or replacing any source asset.
 
