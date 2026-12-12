@@ -252,7 +252,7 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
     for row in failed_rows:
         error = row.get("error") or "(no parser error recorded)"
         failure_reason_counts[error] = failure_reason_counts.get(error, 0) + 1
-        byte_match = re.search(r"bytes: \\[([^\\]]+)\\]", error)
+        byte_match = re.search(r"bytes: \[([^\]]+)\]", error)
         if "FromUtf8Error" in error and byte_match:
             prefix = byte_match.group(1).split(",")[:3]
             label = "FromUtf8Error bytes: [" + ", ".join(x.strip() for x in prefix) + (", …" if len(byte_match.group(1).split(",")) > 3 else "") + "]"
