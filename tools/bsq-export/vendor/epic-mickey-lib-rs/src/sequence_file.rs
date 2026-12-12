@@ -685,9 +685,36 @@ impl SequenceEvent {
 
     /// Read a full event (type-tag + base_string + body) from the stream.
     pub fn unpack(fm: &mut FileManipulator) -> Result<Self, SequenceFileError> {
+        let event_offset = fm.tell();
         let tag = fm.r_u16_jps();
-        let base_string = fm.r_str_jps();
-        Self::unpack_body(tag, base_string, fm)
+
+        let base_string = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| fm.r_str_jps())) {
+            Ok(value) => value,
+            Err(payload) => {
+                let message = payload.downcast_ref::<String>().cloned()
+                    .or_else(|| payload.downcast_ref::<&str>().map(|value| value.to_string()))
+                    .unwrap_or_else(|| "non-string panic payload".to_string());
+                panic!(
+                    "BSQ event base-string parse failed: event_tag={}, event_offset={}, message={}",
+                    tag, event_offset, message
+                );
+            }
+        };
+
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            Self::unpack_body(tag, base_string.clone(), fm)
+        })) {
+            Ok(result) => result,
+            Err(payload) => {
+                let message = payload.downcast_ref::<String>().cloned()
+                    .or_else(|| payload.downcast_ref::<&str>().map(|value| value.to_string()))
+                    .unwrap_or_else(|| "non-string panic payload".to_string());
+                panic!(
+                    "BSQ event body parse failed: event_tag={}, event_offset={}, base_string={}, message={}",
+                    tag, event_offset, base_string, message
+                );
+            }
+        }
     }
 
     fn unpack_body(
