@@ -10,3 +10,5 @@ Retry 2: reconcile source entries by PAK type tag and filename extension, record
 Retry 3: persist the readable bundle in the recovery branch and publish a separate CSV of all parser failures; expand the report with failure signatures and reconciled inventory counts.
 
 Retry 4: run the DEM2-vendored length-aware JPS reader; rebase generated reports and readable sequence bundle onto the current recovery branch before pushing.
+
+Retry 5: execute JPS reader unit tests and capture exact binary byte windows at each unresolved parser offset.
