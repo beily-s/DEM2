@@ -6,3 +6,5 @@ Policy: verify source hashes, inspect and read only, never convert or write.
 Retry 1: pin Windows 2022 and Python 3.8.10, an available runtime for the legacy PyFFI 2.2.3 parser.
 
 Retry 2: add Python 3.8 time.clock compatibility shim for PyFFI 2.2.3 runtime.
+
+Retry 3: remove the literal escape from GH_TOKEN so the read-only probe can download its verified source release.
