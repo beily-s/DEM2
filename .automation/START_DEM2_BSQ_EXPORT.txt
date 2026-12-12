@@ -6,3 +6,5 @@ Purpose: export readable BSQ sequence structures without modifying original bina
 Retry 1: corrected PAK inventory field names and separate source-entry versus unique-output accounting.
 
 Retry 2: reconcile source entries by PAK type tag and filename extension, recording the single mismatch.
+
+Retry 3: persist the readable bundle in the recovery branch and publish a separate CSV of all parser failures; expand the report with failure signatures and reconciled inventory counts.
