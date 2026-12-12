@@ -22,3 +22,5 @@ Retry 8: test zero-size empty JPS records encoded as 00 00 CD CD; preserve stric
 Retry 9: add validated size-one empty JPS (01 00 00 00) and size-two empty JPS (02 00 CD CD) encodings found in nested Branch records; run boundary tests and full reparse.
 
 Retry 10: run validated empty-string forms with bounds on every parser collection count to prevent impossible memory reservations.
+
+Retry 11: record raw count bytes/offsets and complete nested Branch child sequence header context; no speculative field-skipping.
