@@ -26,6 +26,7 @@ PAK_INVENTORY = ROOT / "bsq_source" / "DEM2_PAK_ENTRIES.csv"
 PAK_SUMS = ROOT / "bsq_source" / "SHA256SUMS.txt"
 CARGO_MANIFEST = ROOT / "tools" / "bsq-export" / "Cargo.toml"
 PARSER_REV = "7171e1cf646393a7a92635f0aaf17b479b15e9ac"
+PARSER_PATCH = "DEM2 local r_str_jps explicit-length reader patch"
 EXPECTED_BSQ_SOURCE_ENTRY_COUNT = 2027
 EXPECTED_BSQ_UNIQUE_OUTPUT_COUNT = 1841
 
@@ -290,6 +291,7 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
         "source_pak_inventory": "recovery_output/pakfiles/DEM2_PAK_ENTRIES.csv",
         "parser": "bloticle/epic-mickey-lib-rs",
         "parser_revision": PARSER_REV,
+        "parser_patch": PARSER_PATCH,
         "format": ".bsq",
         "source_bsq_candidate_count": source_entry_count,
         "source_bsq_type_count": source_type_bsq_count,
@@ -327,7 +329,7 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
         f"- Source bytes parsed: {parsed_bytes:,}",
         f"- Readable output bytes: {output_bytes:,}",
         "",
-        f"Parser: epic-mickey-lib-rs at revision {PARSER_REV}.",
+        f"Parser: epic-mickey-lib-rs at revision {PARSER_REV}, with the DEM2 local patch: {PARSER_PATCH}.",
         "",
         "Each successful output is a readable Rust Debug tree containing the parsed sequence structure, events, expressions, dialog keys, and metadata supported by the parser. A successful reparse check means the library's own serializer output can be parsed again into the same structure; it is not a guarantee of byte-identical reconstruction or game runtime compatibility.",
         "",
