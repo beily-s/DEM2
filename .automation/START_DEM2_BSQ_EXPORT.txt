@@ -24,3 +24,5 @@ Retry 9: add validated size-one empty JPS (01 00 00 00) and size-two empty JPS (
 Retry 10: run validated empty-string forms with bounds on every parser collection count to prevent impossible memory reservations.
 
 Retry 11: record raw count bytes/offsets and complete nested Branch child sequence header context; no speculative field-skipping.
+
+Retry 12: fix count-byte diagnostic cursor preservation (four-byte peek now leaves parser cursor unchanged) and add a unit regression test.
