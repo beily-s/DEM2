@@ -78,6 +78,29 @@ fn new_fm(endian: EndianType) -> FileManipulator {
     FileManipulator::new(Vec::new(), endian, WriteMode::OVERWRITE)
 }
 
+/// Convert a binary item count into a bounded allocation size.
+///
+/// Every serialized item must consume at least min_item_bytes from the
+/// remaining file. Reject impossible counts before calling Vec::with_capacity,
+/// so malformed or unsupported data cannot request unbounded memory.
+fn checked_vec_capacity(
+    fm: &FileManipulator,
+    count: u32,
+    field: &'static str,
+    min_item_bytes: usize,
+) -> usize {
+    let remaining = fm.size().saturating_sub(fm.tell());
+    let minimum = min_item_bytes.max(1);
+    let maximum = remaining / minimum;
+    if count as usize > maximum {
+        panic!(
+            "Impossible BSQ count for {}: count={}, remaining_bytes={}, minimum_item_bytes={}, maximum={}",
+            field, count, remaining, minimum, maximum
+        );
+    }
+    count as usize
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Expressions (condition tree nodes)
 // ─────────────────────────────────────────────────────────────────────────────
@@ -181,7 +204,8 @@ impl SequenceExpression {
         match tag {
             0 | 1 => {
                 let count = fm.r_u32();
-                let mut exprs = Vec::with_capacity(count as usize);
+                let count = checked_vec_capacity(fm, count, "expression", 4);
+                let mut exprs = Vec::with_capacity(count);
                 for _ in 0..count {
                     exprs.push(Self::unpack(fm)?);
                 }
@@ -438,7 +462,8 @@ impl SellItem {
         let unknown_u16_3  = fm.r_u16_jps();
         let unknown_bool_3 = fm.r_bool();
         let pair_count = fm.r_u32();
-        let mut state_value_pairs = Vec::with_capacity(pair_count as usize);
+        let pair_count = checked_vec_capacity(fm, pair_count, "sell item state/value pair", 4);
+        let mut state_value_pairs = Vec::with_capacity(pair_count);
         for _ in 0..pair_count {
             state_value_pairs.push(StateValuePair::unpack(fm));
         }
@@ -730,7 +755,8 @@ impl SequenceEvent {
             1 => {
                 let unknown_u16  = fm.r_u16_jps();
                 let dialog_count = fm.r_u32();
-                let mut dialogs  = Vec::with_capacity(dialog_count as usize);
+                let dialog_count = checked_vec_capacity(fm, dialog_count, "random dialog entry", 4);
+                let mut dialogs  = Vec::with_capacity(dialog_count);
                 for _ in 0..dialog_count {
                     dialogs.push(DialogInfo::unpack(fm));
                 }
@@ -740,7 +766,8 @@ impl SequenceEvent {
                 let dialog         = DialogInfo::unpack(fm);
                 let unknown_string = fm.r_str_jps();
                 let choice_count   = fm.r_u32();
-                let mut choices    = Vec::with_capacity(choice_count as usize);
+                let choice_count = checked_vec_capacity(fm, choice_count, "choice entry", 4);
+                let mut choices    = Vec::with_capacity(choice_count);
                 for _ in 0..choice_count {
                     choices.push(ChoiceEntry::unpack(fm));
                 }
@@ -757,7 +784,8 @@ impl SequenceEvent {
             }),
             4 => {
                 let seq_count   = fm.r_u16_jps() as u32;
-                let mut sequences = Vec::with_capacity(seq_count as usize);
+                let seq_count = checked_vec_capacity(fm, seq_count, "nested Branch sequence", 24);
+                let mut sequences = Vec::with_capacity(seq_count);
                 for _ in 0..seq_count {
                     sequences.push(Sequence::unpack(fm)?);
                 }
@@ -788,7 +816,8 @@ impl SequenceEvent {
             9 => {
                 let unknown_bool = fm.r_bool();
                 let pair_count   = fm.r_u32();
-                let mut pairs    = Vec::with_capacity(pair_count as usize);
+                let pair_count = checked_vec_capacity(fm, pair_count, "global state/value pair", 4);
+                let mut pairs    = Vec::with_capacity(pair_count);
                 for _ in 0..pair_count {
                     pairs.push(StateValuePair::unpack(fm));
                 }
@@ -802,7 +831,8 @@ impl SequenceEvent {
                 let unknown_string   = fm.r_str_jps();
                 let unknown_u16      = fm.r_u16_jps();
                 let item_count       = fm.r_u32();
-                let mut sell_items   = Vec::with_capacity(item_count as usize);
+                let item_count = checked_vec_capacity(fm, item_count, "sell item", 4);
+                let mut sell_items   = Vec::with_capacity(item_count);
                 for _ in 0..item_count {
                     sell_items.push(SellItem::unpack(fm)?);
                 }
@@ -977,7 +1007,8 @@ impl Sequence {
         let flags     = fm.r_u16_jps();
         let priority  = fm.r_u16_jps();
         let event_count = fm.r_u32();
-        let mut events = Vec::with_capacity(event_count as usize);
+        let event_count = checked_vec_capacity(fm, event_count, "sequence event", 8);
+        let mut events = Vec::with_capacity(event_count);
         for _ in 0..event_count {
             events.push(SequenceEvent::unpack(fm)?);
         }
