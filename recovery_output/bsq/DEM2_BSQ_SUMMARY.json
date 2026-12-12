@@ -4,6 +4,7 @@
   "source_pak_inventory": "recovery_output/pakfiles/DEM2_PAK_ENTRIES.csv",
   "parser": "bloticle/epic-mickey-lib-rs",
   "parser_revision": "7171e1cf646393a7a92635f0aaf17b479b15e9ac",
+  "parser_patch": "DEM2 local r_str_jps explicit-length reader patch",
   "format": ".bsq",
   "source_bsq_candidate_count": 2027,
   "source_bsq_type_count": 2026,
@@ -29,6 +30,405 @@
   "status_counts": {
     "PARSED_ROUNDTRIP_OK": 1710,
     "PARSE_PANIC": 131
+  },
+  "failure_reason_counts": [
+    {
+      "reason": "Invalid JPS string size at offset 240: size=0, text_length=0",
+      "count": 12
+    },
+    {
+      "reason": "Invalid JPS string size at offset 244: size=0, text_length=0",
+      "count": 5
+    },
+    {
+      "reason": "Invalid JPS string size at offset 276: size=0, text_length=0",
+      "count": 4
+    },
+    {
+      "reason": "Invalid JPS string size at offset 384: size=0, text_length=0",
+      "count": 4
+    },
+    {
+      "reason": "Invalid JPS string size at offset 280: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 300: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 308: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 392: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 456: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 472: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 544: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 552: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 556: size=0, text_length=0",
+      "count": 3
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1072: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 208: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 224: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 248: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 260: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 312: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 324: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 332: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 408: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 416: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 448: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 632: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 944: size=0, text_length=0",
+      "count": 2
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1028: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1132: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1152: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1368: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1376: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1424: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 144: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1488: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1592: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1708: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1840: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 1844: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 252: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 256: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 2620: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 264: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 272: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 284: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 2856: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 288: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 296: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 304: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 328: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 336: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 340: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 348: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 352: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 360: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 368: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 380: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 432: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 436: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 464: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 476: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 496: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 504: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 528: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 532: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 536: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 540: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 588: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 624: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 636: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 700: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 732: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 736: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 772: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 780: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 820: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 904: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 928: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "Invalid JPS string size at offset 932: size=0, text_length=0",
+      "count": 1
+    },
+    {
+      "reason": "JPS string missing NUL terminator at offset 4",
+      "count": 1
+    }
+  ],
+  "failure_prefix_counts": {
+    "Invalid JPS string size at offset 504": 1,
+    "Invalid JPS string size at offset 544": 3,
+    "Invalid JPS string size at offset 904": 1,
+    "Invalid JPS string size at offset 1840": 1,
+    "Invalid JPS string size at offset 780": 1,
+    "Invalid JPS string size at offset 540": 1,
+    "Invalid JPS string size at offset 700": 1,
+    "Invalid JPS string size at offset 1376": 1,
+    "Invalid JPS string size at offset 308": 3,
+    "Invalid JPS string size at offset 408": 2,
+    "Invalid JPS string size at offset 300": 3,
+    "Invalid JPS string size at offset 312": 2,
+    "Invalid JPS string size at offset 248": 2,
+    "Invalid JPS string size at offset 2620": 1,
+    "Invalid JPS string size at offset 436": 1,
+    "Invalid JPS string size at offset 928": 1,
+    "Invalid JPS string size at offset 340": 1,
+    "Invalid JPS string size at offset 324": 2,
+    "Invalid JPS string size at offset 368": 1,
+    "Invalid JPS string size at offset 1844": 1,
+    "Invalid JPS string size at offset 1132": 1,
+    "Invalid JPS string size at offset 1708": 1,
+    "Invalid JPS string size at offset 476": 1,
+    "Invalid JPS string size at offset 820": 1,
+    "Invalid JPS string size at offset 1368": 1,
+    "Invalid JPS string size at offset 256": 1,
+    "Invalid JPS string size at offset 264": 1,
+    "Invalid JPS string size at offset 556": 3,
+    "Invalid JPS string size at offset 448": 2,
+    "Invalid JPS string size at offset 1028": 1,
+    "Invalid JPS string size at offset 1072": 2,
+    "Invalid JPS string size at offset 296": 1,
+    "Invalid JPS string size at offset 208": 2,
+    "Invalid JPS string size at offset 224": 2,
+    "Invalid JPS string size at offset 144": 1,
+    "Invalid JPS string size at offset 352": 1,
+    "Invalid JPS string size at offset 932": 1,
+    "Invalid JPS string size at offset 472": 3,
+    "Invalid JPS string size at offset 944": 2,
+    "Invalid JPS string size at offset 392": 3,
+    "Invalid JPS string size at offset 384": 4,
+    "Invalid JPS string size at offset 624": 1,
+    "Invalid JPS string size at offset 456": 3,
+    "Invalid JPS string size at offset 552": 3,
+    "Invalid JPS string size at offset 464": 1,
+    "Invalid JPS string size at offset 632": 2,
+    "JPS string missing NUL terminator at offset 4": 1,
+    "Invalid JPS string size at offset 496": 1,
+    "Invalid JPS string size at offset 304": 1,
+    "Invalid JPS string size at offset 276": 4,
+    "Invalid JPS string size at offset 240": 12,
+    "Invalid JPS string size at offset 588": 1,
+    "Invalid JPS string size at offset 528": 1,
+    "Invalid JPS string size at offset 332": 2,
+    "Invalid JPS string size at offset 328": 1,
+    "Invalid JPS string size at offset 252": 1,
+    "Invalid JPS string size at offset 636": 1,
+    "Invalid JPS string size at offset 536": 1,
+    "Invalid JPS string size at offset 772": 1,
+    "Invalid JPS string size at offset 732": 1,
+    "Invalid JPS string size at offset 1592": 1,
+    "Invalid JPS string size at offset 1488": 1,
+    "Invalid JPS string size at offset 348": 1,
+    "Invalid JPS string size at offset 288": 1,
+    "Invalid JPS string size at offset 736": 1,
+    "Invalid JPS string size at offset 1424": 1,
+    "Invalid JPS string size at offset 432": 1,
+    "Invalid JPS string size at offset 380": 1,
+    "Invalid JPS string size at offset 280": 3,
+    "Invalid JPS string size at offset 416": 2,
+    "Invalid JPS string size at offset 1152": 1,
+    "Invalid JPS string size at offset 244": 5,
+    "Invalid JPS string size at offset 260": 2,
+    "Invalid JPS string size at offset 360": 1,
+    "Invalid JPS string size at offset 336": 1,
+    "Invalid JPS string size at offset 272": 1,
+    "Invalid JPS string size at offset 532": 1,
+    "Invalid JPS string size at offset 284": 1,
+    "Invalid JPS string size at offset 2856": 1
   },
   "binary_source_policy": "Original .bsq files are hash-verified, read-only inputs and are never overwritten.",
   "output_policy": "Readable Rust Debug trees; no Lua source code is fabricated or inferred."
