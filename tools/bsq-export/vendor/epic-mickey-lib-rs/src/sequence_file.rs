@@ -84,18 +84,34 @@ fn new_fm(endian: EndianType) -> FileManipulator {
 /// remaining file. Reject impossible counts before calling Vec::with_capacity,
 /// so malformed or unsupported data cannot request unbounded memory.
 fn checked_vec_capacity(
-    fm: &FileManipulator,
+    fm: &mut FileManipulator,
     count: u32,
-    field: &'static str,
+    field: &str,
     min_item_bytes: usize,
 ) -> usize {
+    let after_count = fm.tell();
+    let count_offset = after_count.saturating_sub(4);
+    let count_bytes = if after_count >= 4 {
+        fm.move_pos(-4);
+        let bytes = [
+            fm.read_byte(),
+            fm.read_byte(),
+            fm.read_byte(),
+            fm.read_byte(),
+        ];
+        fm.move_pos(4);
+        bytes
+    } else {
+        [0; 4]
+    };
+
     let remaining = fm.size().saturating_sub(fm.tell());
     let minimum = min_item_bytes.max(1);
     let maximum = remaining / minimum;
     if count as usize > maximum {
         panic!(
-            "Impossible BSQ count for {}: count={}, remaining_bytes={}, minimum_item_bytes={}, maximum={}",
-            field, count, remaining, minimum, maximum
+            "Impossible BSQ count for {}: count={} (0x{:08X}), raw_bytes={:02X?}, count_offset={}, remaining_bytes={}, minimum_item_bytes={}, maximum={}",
+            field, count, count, count_bytes, count_offset, remaining, minimum, maximum
         );
     }
     count as usize
@@ -783,11 +799,21 @@ impl SequenceEvent {
                 unknown_bool2:   fm.r_bool(),
             }),
             4 => {
+                let branch_offset = fm.tell();
                 let seq_count   = fm.r_u16_jps() as u32;
-                let seq_count = checked_vec_capacity(fm, seq_count, "nested Branch sequence", 24);
+                let branch_field = format!(
+                    "nested Branch sequence count (event_offset={}, base_string={:?})",
+                    event_offset, base_string
+                );
+                let seq_count = checked_vec_capacity(fm, seq_count, &branch_field, 24);
                 let mut sequences = Vec::with_capacity(seq_count);
-                for _ in 0..seq_count {
-                    sequences.push(Sequence::unpack(fm)?);
+                for child_index in 0..seq_count {
+                    let child_offset = fm.tell();
+                    let child_context = format!(
+                        "Branch child {} of {} at offset {} (Branch payload offset {})",
+                        child_index + 1, seq_count, child_offset, branch_offset
+                    );
+                    sequences.push(Sequence::unpack_with_context(fm, &child_context)?);
                 }
                 Ok(Self::Branch { base_string, sequences })
             }
@@ -1001,13 +1027,25 @@ impl Sequence {
 
     /// Deserialise a sequence from the file stream.
     pub fn unpack(fm: &mut FileManipulator) -> Result<Self, SequenceFileError> {
+        Self::unpack_with_context(fm, "top-level")
+    }
+
+    fn unpack_with_context(
+        fm: &mut FileManipulator,
+        context: &str,
+    ) -> Result<Self, SequenceFileError> {
+        let sequence_offset = fm.tell();
         let name      = fm.r_str_jps();
         let character = fm.r_str_jps();
         let area      = fm.r_str_jps();
         let flags     = fm.r_u16_jps();
         let priority  = fm.r_u16_jps();
         let event_count = fm.r_u32();
-        let event_count = checked_vec_capacity(fm, event_count, "sequence event", 8);
+        let field = format!(
+            "sequence event (context={}, sequence_offset={}, name={:?}, character={:?}, area={:?}, flags={}, priority={})",
+            context, sequence_offset, name, character, area, flags, priority
+        );
+        let event_count = checked_vec_capacity(fm, event_count, &field, 8);
         let mut events = Vec::with_capacity(event_count);
         for _ in 0..event_count {
             events.push(SequenceEvent::unpack(fm)?);
