@@ -519,3 +519,29 @@ impl FileManipulator {
 }
 
 
+
+
+#[cfg(test)]
+mod dem2_jps_string_tests {
+    use super::{EndianType, FileManipulator, WriteMode};
+
+    #[test]
+    fn reads_jps_string_without_scanning_nonzero_padding() {
+        // size=8, text_length=4 ("tes" + NUL), followed by 0xCD fill.
+        let data = vec![8, 4, b't', b'e', b's', 0, 0xCD, 0xCD];
+        let mut reader = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
+
+        assert_eq!(reader.r_str_jps(), "tes");
+        assert_eq!(reader.tell(), 8);
+    }
+
+    #[test]
+    fn reads_empty_jps_string_with_nonzero_padding() {
+        // The writer emits one NUL for an empty string, then one padding byte.
+        let data = vec![4, 0, 0, 0xCD];
+        let mut reader = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
+
+        assert_eq!(reader.r_str_jps(), "");
+        assert_eq!(reader.tell(), 4);
+    }
+}
