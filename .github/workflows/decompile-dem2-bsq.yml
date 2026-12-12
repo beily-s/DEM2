@@ -1,0 +1,82 @@
+name: Export Epic Mickey 2 BSQ sequences
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_BSQ_EXPORT.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-bsq-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Download verified PAK extraction source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path bsq_source | Out-Null
+          gh release download dem2-pak-extracted-2026-12-10 --repo "$env:GITHUB_REPOSITORY" --dir bsq_source --pattern "DEM2_pakfiles_extracted.tar.gz.part001" --pattern "DEM2_PAK_ENTRIES.csv" --pattern "SHA256SUMS.txt"
+          Get-ChildItem bsq_source | Select-Object Name,Length
+
+      - name: Compile and export BSQ structures
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python -m py_compile tools/decompile_dem2_bsq.py
+          if ($LASTEXITCODE -ne 0) { throw "Python syntax validation failed." }
+          python tools/decompile_dem2_bsq.py
+          if ($LASTEXITCODE -ne 0) { throw "BSQ export failed with exit code $LASTEXITCODE." }
+
+      - name: Upload readable sequence bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEM2-BSQ-readable-outputs
+          path: |
+            recovery_output/bsq/DEM2_BSQ_readable.tar.gz
+            recovery_output/bsq/DEM2_BSQ_INVENTORY.csv
+            recovery_output/bsq/DEM2_BSQ_SUMMARY.json
+            recovery_output/bsq/DEM2_BSQ_REPORT.md
+            recovery_output/bsq/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit BSQ inventories and reports
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery_output/bsq/DEM2_BSQ_INVENTORY.csv recovery_output/bsq/DEM2_BSQ_SUMMARY.json recovery_output/bsq/DEM2_BSQ_REPORT.md recovery_output/bsq/SHA256SUMS.txt
+          if (git diff --cached --quiet) {
+            Write-Host "No BSQ inventory changes to commit."
+          } else {
+            git commit -m "Add verified BSQ sequence inspection export"
+            git push origin HEAD:recovery/dem2-extract-packaging
+          }
