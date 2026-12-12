@@ -1,0 +1,35 @@
+{
+  "repository": "beily-s/DEM2",
+  "source_release": "dem2-pak-extracted-2026-12-10",
+  "source_pak_inventory": "recovery_output/pakfiles/DEM2_PAK_ENTRIES.csv",
+  "parser": "bloticle/epic-mickey-lib-rs",
+  "parser_revision": "7171e1cf646393a7a92635f0aaf17b479b15e9ac",
+  "format": ".bsq",
+  "source_bsq_candidate_count": 2027,
+  "source_bsq_type_count": 2026,
+  "source_bsq_extension_count": 2027,
+  "source_type_extension_mismatches": [
+    {
+      "source_path": "apprentice/globalstate/ApprenticeGlobalState.bsq",
+      "type": "",
+      "status": "EXTRACTED"
+    }
+  ],
+  "unique_bsq_output_path_count": 1841,
+  "source_bsq_status_counts": {
+    "EXTRACTED": 1841,
+    "IDENTICAL_CONTENT_DEDUPLICATED": 186
+  },
+  "source_entries_without_separate_output_path_count": 186,
+  "parsed_count": 1710,
+  "roundtrip_reparse_verified": 1710,
+  "parse_or_read_failures": 131,
+  "source_bytes_parsed": 871880,
+  "readable_output_bytes": 4053156,
+  "status_counts": {
+    "PARSED_ROUNDTRIP_OK": 1710,
+    "PARSE_PANIC": 131
+  },
+  "binary_source_policy": "Original .bsq files are hash-verified, read-only inputs and are never overwritten.",
+  "output_policy": "Readable Rust Debug trees; no Lua source code is fabricated or inferred."
+}
