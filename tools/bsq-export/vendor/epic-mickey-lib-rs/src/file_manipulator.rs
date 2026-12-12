@@ -216,9 +216,15 @@ impl FileManipulator {
         let stored_text_length = if text_length == 0 { 1 } else { text_length };
 
         if size < 2 + stored_text_length {
+            let trace = std::backtrace::Backtrace::force_capture()
+                .to_string()
+                .lines()
+                .take(10)
+                .collect::<Vec<_>>()
+                .join(" | ");
             panic!(
-                "Invalid JPS string size at offset {}: size={}, text_length={}",
-                start, size, text_length
+                "Invalid JPS string size at offset {}: size={}, text_length={}; parser_trace={}",
+                start, size, text_length, trace
             );
         }
 
