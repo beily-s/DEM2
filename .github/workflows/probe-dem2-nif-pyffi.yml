@@ -38,7 +38,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           python -m pip install --disable-pip-version-check "PyFFI==2.2.3"
           if ($LASTEXITCODE -ne 0) { throw "Pinned PyFFI installation failed." }
-          python -c "from pyffi.formats.nif import NifFormat; print('PyFFI NIF reader loaded')"
+          python -c "import time; time.clock = getattr(time, 'clock', time.perf_counter); from pyffi.formats.nif import NifFormat; print('PyFFI NIF reader loaded')"
 
       - name: Download verified PAK extraction source
         env:
