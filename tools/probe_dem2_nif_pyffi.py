@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Read-only PyFFI compatibility probe for three hash-verified Epic Mickey 2 NIFs."""
 from __future__ import annotations
-import csv, hashlib, json, re, tarfile
+import csv, hashlib, json, re, tarfile, time
+
+# PyFFI 2.2.3 calls time.clock(), removed in Python 3.8.
+# Alias it to a monotonic performance counter for parser initialization only.
+if not hasattr(time, "clock"):
+    time.clock = time.perf_counter
 from collections import Counter
 from pathlib import Path
 ROOT = Path(".")
