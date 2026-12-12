@@ -214,18 +214,44 @@ impl FileManipulator {
         let size = self.r_u8() as usize;
         let text_length = self.r_u8() as usize;
 
-        // Some game-produced nested Branch sequences encode a null JPS
-        // string as a zero-size/zero-length four-byte record. The two
-        // remaining bytes are alignment fill (observed as 0xCD 0xCD).
-        if size == 0 && text_length == 0 {
-            let padding = [self.read_byte(), self.read_byte()];
-            if padding.iter().any(|byte| *byte != 0x00 && *byte != 0xCD) {
-                panic!(
-                    "Invalid zero-size JPS string padding at offset {}: {:02X?}",
-                    start, padding
-                );
+        // Game-produced nested Branch sequences use several empty-string
+        // encodings. Keep them explicit and validate every byte consumed.
+        if text_length == 0 {
+            match size {
+                // Empty marker without a NUL byte, followed by two fill bytes.
+                0 | 2 => {
+                    let padding = [self.read_byte(), self.read_byte()];
+                    if padding.iter().any(|byte| *byte != 0x00 && *byte != 0xCD) {
+                        panic!(
+                            "Invalid empty JPS string padding at offset {} (size={}): {:02X?}",
+                            start, size, padding
+                        );
+                    }
+                    return String::new();
+                }
+                // One NUL byte, then fill up to the next four-byte boundary.
+                1 => {
+                    let terminator = self.read_byte();
+                    if terminator != 0 {
+                        panic!(
+                            "Invalid size-one empty JPS string terminator at offset {}: {:02X}",
+                            start, terminator
+                        );
+                    }
+                    let padding_count = (4 - (self.tell() % 4)) % 4;
+                    for _ in 0..padding_count {
+                        let padding = self.read_byte();
+                        if padding != 0x00 && padding != 0xCD {
+                            panic!(
+                                "Invalid size-one empty JPS string alignment byte at offset {}: {:02X}",
+                                self.tell() - 1, padding
+                            );
+                        }
+                    }
+                    return String::new();
+                }
+                _ => {}
             }
-            return String::new();
         }
 
         let stored_text_length = if text_length == 0 { 1 } else { text_length };
@@ -570,6 +596,26 @@ mod dem2_jps_string_tests {
     fn reads_zero_size_empty_jps_string_with_cd_padding() {
         // Game-produced Branch sequence records can use 00 00 CD CD.
         let data = vec![0, 0, 0xCD, 0xCD];
+        let mut reader = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
+
+        assert_eq!(reader.r_str_jps(), "");
+        assert_eq!(reader.tell(), 4);
+    }
+
+    #[test]
+    fn reads_size_one_empty_jps_string_with_nul_and_alignment() {
+        // Game-produced empty record: 01 00 00 00.
+        let data = vec![1, 0, 0, 0];
+        let mut reader = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
+
+        assert_eq!(reader.r_str_jps(), "");
+        assert_eq!(reader.tell(), 4);
+    }
+
+    #[test]
+    fn reads_size_two_empty_jps_string_with_cd_padding() {
+        // Game-produced empty record: 02 00 CD CD.
+        let data = vec![2, 0, 0xCD, 0xCD];
         let mut reader = FileManipulator::new(data, EndianType::LITTLE, WriteMode::OVERWRITE);
 
         assert_eq!(reader.r_str_jps(), "");
