@@ -2,3 +2,5 @@ DEM2 NIF PyFFI read-only probe trigger
 PyFFI pinned version: 2.2.3
 Samples: environment texture, character mesh, larger character texture.
 Policy: verify source hashes, inspect and read only, never convert or write.
+
+Retry 1: pin Windows 2022 and Python 3.8.10, an available runtime for the legacy PyFFI 2.2.3 parser.
