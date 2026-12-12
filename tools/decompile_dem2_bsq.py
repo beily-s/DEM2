@@ -26,7 +26,8 @@ PAK_INVENTORY = ROOT / "bsq_source" / "DEM2_PAK_ENTRIES.csv"
 PAK_SUMS = ROOT / "bsq_source" / "SHA256SUMS.txt"
 CARGO_MANIFEST = ROOT / "tools" / "bsq-export" / "Cargo.toml"
 PARSER_REV = "7171e1cf646393a7a92635f0aaf17b479b15e9ac"
-EXPECTED_BSQ_COUNT = 2026
+EXPECTED_BSQ_SOURCE_ENTRY_COUNT = 2026
+EXPECTED_BSQ_UNIQUE_OUTPUT_COUNT = 1841
 
 
 def sha256_file(path: Path) -> str:
@@ -53,27 +54,49 @@ def safe_relative(path: str) -> Path:
     return Path(*posix.parts)
 
 
-def load_bsq_entries() -> dict[str, dict]:
+def load_bsq_entries() -> tuple[dict[str, dict], int, dict[str, int]]:
     entries = {}
+    source_entry_count = 0
+    source_status_counts: dict[str, int] = {}
     with PAK_INVENTORY.open("r", newline="", encoding="utf-8-sig") as stream:
         for row in csv.DictReader(stream):
-            path = row.get("output_path") or ""
-            if not path or row.get("status") not in ("EXTRACTED", "CONTENT_CONFLICT_PRESERVED"):
+            source_path = row.get("source_path") or ""
+            source_type = (row.get("type") or "").upper()
+            is_bsq = source_type == "BSQ" or PurePosixPath(source_path.replace("\\", "/")).suffix.lower() == ".bsq"
+            if not is_bsq:
                 continue
-            if PurePosixPath(path.replace("\\", "/")).suffix.lower() == ".bsq":
-                if path in entries:
-                    raise RuntimeError(f"Duplicate BSQ output path in PAK inventory: {path}")
-                entries[path] = {
-                    "sha256": (row.get("sha256") or "").lower(),
-                    "size": int(row.get("size") or 0),
-                    "source_pak": row.get("pak_path", ""),
-                    "source_entry": row.get("source_path", ""),
-                }
-    if len(entries) != EXPECTED_BSQ_COUNT:
-        raise RuntimeError(f"Unexpected BSQ candidate count: {len(entries)} != {EXPECTED_BSQ_COUNT}")
+
+            source_entry_count += 1
+            status = row.get("status") or "UNKNOWN"
+            source_status_counts[status] = source_status_counts.get(status, 0) + 1
+
+            output_path = row.get("output_path") or ""
+            if not output_path or status not in ("EXTRACTED", "CONTENT_CONFLICT_PRESERVED"):
+                continue
+            if PurePosixPath(output_path.replace("\\", "/")).suffix.lower() != ".bsq":
+                continue
+            if output_path in entries:
+                raise RuntimeError(f"Duplicate BSQ output path in PAK inventory: {output_path}")
+
+            entries[output_path] = {
+                "sha256": (row.get("sha256") or "").lower(),
+                "size": int(row.get("size") or 0),
+                "source_pak": row.get("pak_path", ""),
+                "source_entry": source_path,
+            }
+
+    if source_entry_count != EXPECTED_BSQ_SOURCE_ENTRY_COUNT:
+        raise RuntimeError(
+            f"Unexpected BSQ source-entry count: {source_entry_count} != {EXPECTED_BSQ_SOURCE_ENTRY_COUNT}"
+        )
+    if len(entries) != EXPECTED_BSQ_UNIQUE_OUTPUT_COUNT:
+        raise RuntimeError(
+            f"Unexpected unique extracted BSQ path count: {len(entries)} != {EXPECTED_BSQ_UNIQUE_OUTPUT_COUNT}; "
+            f"source statuses: {source_status_counts}"
+        )
     if any(len(item["sha256"]) != 64 for item in entries.values()):
         raise RuntimeError("A BSQ inventory entry has no valid SHA-256.")
-    return entries
+    return entries, source_entry_count, source_status_counts
 
 
 def extract_verified_bsq(entries: dict[str, dict]) -> None:
@@ -146,7 +169,7 @@ def run_parser() -> list[dict]:
         return list(csv.DictReader(stream))
 
 
-def write_results(entries: dict[str, dict], parser_rows: list[dict]) -> dict:
+def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entry_count: int, source_status_counts: dict[str, int]) -> dict:
     output_inventory = RECOVERY / "DEM2_BSQ_INVENTORY.csv"
     RECOVERY.mkdir(parents=True, exist_ok=True)
     by_path = {row["source_path"]: row for row in parser_rows}
@@ -207,7 +230,10 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict]) -> dict:
         "parser": "bloticle/epic-mickey-lib-rs",
         "parser_revision": PARSER_REV,
         "format": ".bsq",
-        "candidate_count": len(entries),
+        "source_bsq_entry_count": source_entry_count,
+        "unique_bsq_output_path_count": len(entries),
+        "source_bsq_status_counts": source_status_counts,
+        "source_entries_without_separate_output_path_count": source_entry_count - len(entries),
         "parsed_count": parsed_count,
         "roundtrip_reparse_verified": roundtrip_ok,
         "parse_or_read_failures": failed_count,
@@ -223,7 +249,9 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict]) -> dict:
     report = [
         "# DEM2 - BSQ sequence inspection export",
         "",
-        f"- Source PAK candidates: {len(entries):,}",
+        f"- BSQ entries recorded across PAKs: {source_entry_count:,}",
+        f"- Unique extracted BSQ paths selected for parsing: {len(entries):,}",
+        f"- Source entries without a separate output path: {source_entry_count - len(entries):,}",
         f"- Parsed into structured sequence objects: {parsed_count:,}",
         f"- Serializer/reparse checks passed: {roundtrip_ok:,}",
         f"- Parse/read failures: {failed_count:,}",
@@ -241,8 +269,10 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict]) -> dict:
         "| Status | Files |",
         "|---|---:|",
     ]
+    for status, count in sorted(source_status_counts.items()):
+        report.append(f"| Source: {status} | {count:,} |")
     for status, count in sorted(counts.items()):
-        report.append(f"| {status} | {count:,} |")
+        report.append(f"| Parser: {status} | {count:,} |")
     (RECOVERY / "DEM2_BSQ_REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")
 
     package = RECOVERY / "DEM2_BSQ_readable.tar.gz"
@@ -268,10 +298,10 @@ def main() -> None:
     for path in (PAK_PACKAGE, PAK_INVENTORY, PAK_SUMS):
         if not path.is_file():
             raise FileNotFoundError(f"Missing verified source input: {path}")
-    entries = load_bsq_entries()
+    entries, source_entry_count, source_status_counts = load_bsq_entries()
     extract_verified_bsq(entries)
     parser_rows = run_parser()
-    results = write_results(entries, parser_rows)
+    results = write_results(entries, parser_rows, source_entry_count, source_status_counts)
     print(json.dumps(results, indent=2))
     if results["summary"]["parsed_count"] == 0:
         raise RuntimeError("No BSQ files parsed; the export is not a valid recovery advance.")
