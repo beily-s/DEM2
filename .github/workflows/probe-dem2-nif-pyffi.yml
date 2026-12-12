@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   probe:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 360
     steps:
       - name: Checkout recovery branch
@@ -30,7 +30,7 @@ jobs:
       - name: Set up legacy-compatible Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.8.18"
+          python-version: "3.8.10"
 
       - name: Install pinned PyFFI parser
         shell: pwsh
