@@ -1,0 +1,8 @@
+[package]
+name = "dem2-bsq-export"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+epic-mickey-lib-rs = { git = "https://github.com/bloticle/epic-mickey-lib-rs", rev = "7171e1cf646393a7a92635f0aaf17b479b15e9ac" }
