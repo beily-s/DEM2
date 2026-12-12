@@ -43,85 +43,8 @@ Type/extension discrepancy:
 
 | Signature | Files |
 |---|---:|
-| `Invalid JPS string size at offset 240` | 12 |
-| `Invalid JPS string size at offset 244` | 5 |
-| `Invalid JPS string size at offset 276` | 4 |
-| `Invalid JPS string size at offset 384` | 4 |
-| `Invalid JPS string size at offset 280` | 3 |
-| `Invalid JPS string size at offset 300` | 3 |
-| `Invalid JPS string size at offset 308` | 3 |
-| `Invalid JPS string size at offset 392` | 3 |
-| `Invalid JPS string size at offset 456` | 3 |
-| `Invalid JPS string size at offset 472` | 3 |
-| `Invalid JPS string size at offset 544` | 3 |
-| `Invalid JPS string size at offset 552` | 3 |
-| `Invalid JPS string size at offset 556` | 3 |
-| `Invalid JPS string size at offset 1072` | 2 |
-| `Invalid JPS string size at offset 208` | 2 |
-| `Invalid JPS string size at offset 224` | 2 |
-| `Invalid JPS string size at offset 248` | 2 |
-| `Invalid JPS string size at offset 260` | 2 |
-| `Invalid JPS string size at offset 312` | 2 |
-| `Invalid JPS string size at offset 324` | 2 |
-| `Invalid JPS string size at offset 332` | 2 |
-| `Invalid JPS string size at offset 408` | 2 |
-| `Invalid JPS string size at offset 416` | 2 |
-| `Invalid JPS string size at offset 448` | 2 |
-| `Invalid JPS string size at offset 632` | 2 |
-| `Invalid JPS string size at offset 944` | 2 |
-| `Invalid JPS string size at offset 1028` | 1 |
-| `Invalid JPS string size at offset 1132` | 1 |
-| `Invalid JPS string size at offset 1152` | 1 |
-| `Invalid JPS string size at offset 1368` | 1 |
-| `Invalid JPS string size at offset 1376` | 1 |
-| `Invalid JPS string size at offset 1424` | 1 |
-| `Invalid JPS string size at offset 144` | 1 |
-| `Invalid JPS string size at offset 1488` | 1 |
-| `Invalid JPS string size at offset 1592` | 1 |
-| `Invalid JPS string size at offset 1708` | 1 |
-| `Invalid JPS string size at offset 1840` | 1 |
-| `Invalid JPS string size at offset 1844` | 1 |
-| `Invalid JPS string size at offset 252` | 1 |
-| `Invalid JPS string size at offset 256` | 1 |
-| `Invalid JPS string size at offset 2620` | 1 |
-| `Invalid JPS string size at offset 264` | 1 |
-| `Invalid JPS string size at offset 272` | 1 |
-| `Invalid JPS string size at offset 284` | 1 |
-| `Invalid JPS string size at offset 2856` | 1 |
-| `Invalid JPS string size at offset 288` | 1 |
-| `Invalid JPS string size at offset 296` | 1 |
-| `Invalid JPS string size at offset 304` | 1 |
-| `Invalid JPS string size at offset 328` | 1 |
-| `Invalid JPS string size at offset 336` | 1 |
-| `Invalid JPS string size at offset 340` | 1 |
-| `Invalid JPS string size at offset 348` | 1 |
-| `Invalid JPS string size at offset 352` | 1 |
-| `Invalid JPS string size at offset 360` | 1 |
-| `Invalid JPS string size at offset 368` | 1 |
-| `Invalid JPS string size at offset 380` | 1 |
-| `Invalid JPS string size at offset 432` | 1 |
-| `Invalid JPS string size at offset 436` | 1 |
-| `Invalid JPS string size at offset 464` | 1 |
-| `Invalid JPS string size at offset 476` | 1 |
-| `Invalid JPS string size at offset 496` | 1 |
-| `Invalid JPS string size at offset 504` | 1 |
-| `Invalid JPS string size at offset 528` | 1 |
-| `Invalid JPS string size at offset 532` | 1 |
-| `Invalid JPS string size at offset 536` | 1 |
-| `Invalid JPS string size at offset 540` | 1 |
-| `Invalid JPS string size at offset 588` | 1 |
-| `Invalid JPS string size at offset 624` | 1 |
-| `Invalid JPS string size at offset 636` | 1 |
-| `Invalid JPS string size at offset 700` | 1 |
-| `Invalid JPS string size at offset 732` | 1 |
-| `Invalid JPS string size at offset 736` | 1 |
-| `Invalid JPS string size at offset 772` | 1 |
-| `Invalid JPS string size at offset 780` | 1 |
-| `Invalid JPS string size at offset 820` | 1 |
-| `Invalid JPS string size at offset 904` | 1 |
-| `Invalid JPS string size at offset 928` | 1 |
-| `Invalid JPS string size at offset 932` | 1 |
-| `JPS string missing NUL terminator at offset 4` | 1 |
+| `Invalid JPS string length header` | 130 |
+| `JPS string missing NUL terminator` | 1 |
 
 The failure CSV records every file and exact parser error. UTF-8 decoding errors are parser failures, not proof that the source binaries are corrupt; investigate parser alignment, padding, and format coverage before changing or replacing any source asset.
 
