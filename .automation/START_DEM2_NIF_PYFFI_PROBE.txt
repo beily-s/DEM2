@@ -1,0 +1,4 @@
+DEM2 NIF PyFFI read-only probe trigger
+PyFFI pinned version: 2.2.3
+Samples: environment texture, character mesh, larger character texture.
+Policy: verify source hashes, inspect and read only, never convert or write.
