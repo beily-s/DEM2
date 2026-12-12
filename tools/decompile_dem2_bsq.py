@@ -254,7 +254,11 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
         error = row.get("error") or "(no parser error recorded)"
         failure_reason_counts[error] = failure_reason_counts.get(error, 0) + 1
         byte_match = re.search(r"bytes: \[([^\]]+)\]", error)
-        if "FromUtf8Error" in error and byte_match:
+        if "Invalid JPS string size" in error:
+            label = "Invalid JPS string length header"
+        elif "JPS string missing NUL terminator" in error:
+            label = "JPS string missing NUL terminator"
+        elif "FromUtf8Error" in error and byte_match:
             prefix = byte_match.group(1).split(",")[:3]
             label = "FromUtf8Error bytes: [" + ", ".join(x.strip() for x in prefix) + (", …" if len(byte_match.group(1).split(",")) > 3 else "") + "]"
         elif "FromUtf8Error" in error:
@@ -267,19 +271,38 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
     with failure_report_path.open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(
             stream,
-            fieldnames=["source_path", "source_pak", "source_sha256", "source_size", "status", "error"],
+            fieldnames=[
+                "source_path", "source_pak", "source_sha256", "source_size",
+                "status", "error", "diagnostic_offset", "diagnostic_window_start",
+                "diagnostic_window_hex",
+            ],
         )
         writer.writeheader()
         for row in failed_rows:
             path = row.get("source_path", "")
             source = entries[path]
+            error = row.get("error") or ""
+            offset_match = re.search(r"offset (\d+)", error)
+            diagnostic_offset = int(offset_match.group(1)) if offset_match else ""
+            diagnostic_window_start = ""
+            diagnostic_window_hex = ""
+            source_file = INPUT / safe_relative(path)
+            if diagnostic_offset != "" and source_file.is_file():
+                source_data = source_file.read_bytes()
+                window_start = max(0, diagnostic_offset - 16)
+                window_end = min(len(source_data), diagnostic_offset + 32)
+                diagnostic_window_start = window_start
+                diagnostic_window_hex = source_data[window_start:window_end].hex(" ")
             writer.writerow({
                 "source_path": path,
                 "source_pak": source["source_pak"],
                 "source_sha256": source["sha256"],
                 "source_size": source["size"],
                 "status": row.get("status", ""),
-                "error": row.get("error", ""),
+                "error": error,
+                "diagnostic_offset": diagnostic_offset,
+                "diagnostic_window_start": diagnostic_window_start,
+                "diagnostic_window_hex": diagnostic_window_hex,
             })
 
     parsed_count = sum(count for status, count in counts.items() if status.startswith("PARSED_"))
@@ -307,6 +330,7 @@ def write_results(entries: dict[str, dict], parser_rows: list[dict], source_entr
         "readable_output_bytes": output_bytes,
         "status_counts": counts,
         "failure_reason_counts": [{"reason": reason, "count": count} for reason, count in sorted(failure_reason_counts.items(), key=lambda item: (-item[1], item[0]))],
+        "failure_class_counts": failure_prefix_counts,
         "failure_prefix_counts": failure_prefix_counts,
         "binary_source_policy": "Original .bsq files are hash-verified, read-only inputs and are never overwritten.",
         "output_policy": "Readable Rust Debug trees; no Lua source code is fabricated or inferred.",
