@@ -1,0 +1,80 @@
+name: Audit Epic Mickey 2 NIF headers
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_NIF_AUDIT.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-nif-header-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download verified PAK extraction source
+        env:
+          GH_TOKEN: \${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path nif_source | Out-Null
+          gh release download dem2-pak-extracted-2026-12-10 --repo "$env:GITHUB_REPOSITORY" --dir nif_source --pattern "DEM2_pakfiles_extracted.tar.gz.part001" --pattern "DEM2_PAK_ENTRIES.csv" --pattern "SHA256SUMS.txt"
+          Get-ChildItem nif_source | Select-Object Name,Length
+
+      - name: Run hash-verified NIF header survey
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python -m py_compile tools/audit_dem2_nif_headers.py
+          if ($LASTEXITCODE -ne 0) { throw "NIF header survey syntax validation failed." }
+          python tools/audit_dem2_nif_headers.py
+          if ($LASTEXITCODE -ne 0) { throw "NIF header survey failed with exit code $LASTEXITCODE." }
+
+      - name: Upload NIF header inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEM2-NIF-header-survey
+          path: |
+            recovery_output/nif/DEM2_NIF_HEADERS.csv
+            recovery_output/nif/DEM2_NIF_SUMMARY.json
+            recovery_output/nif/DEM2_NIF_REPORT.md
+            recovery_output/nif/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit NIF header inventory and report
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery_output/nif/DEM2_NIF_HEADERS.csv recovery_output/nif/DEM2_NIF_SUMMARY.json recovery_output/nif/DEM2_NIF_REPORT.md recovery_output/nif/SHA256SUMS.txt
+          if (git diff --cached --quiet) {
+            Write-Host "No NIF inventory changes to commit."
+          } else {
+            git commit -m "Add hash-verified DEM2 NIF header survey"
+            git fetch origin recovery/dem2-extract-packaging
+            git rebase FETCH_HEAD
+            git push origin HEAD:recovery/dem2-extract-packaging
+          }
