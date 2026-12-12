@@ -802,8 +802,8 @@ impl SequenceEvent {
                 let branch_offset = fm.tell();
                 let seq_count   = fm.r_u16_jps() as u32;
                 let branch_field = format!(
-                    "nested Branch sequence count (event_offset={}, base_string={:?})",
-                    event_offset, base_string
+                    "nested Branch sequence count (branch_payload_offset={}, base_string={:?})",
+                    branch_offset, base_string
                 );
                 let seq_count = checked_vec_capacity(fm, seq_count, &branch_field, 24);
                 let mut sequences = Vec::with_capacity(seq_count);
