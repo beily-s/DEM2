@@ -35,6 +35,13 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Test DEM2 JPS string boundary handling
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          cargo test --manifest-path tools/bsq-export/vendor/epic-mickey-lib-rs/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { throw "Patched JPS string unit tests failed." }
+
       - name: Download verified PAK extraction source
         env:
           GH_TOKEN: ${{ github.token }}
