@@ -12,3 +12,5 @@ Retry 3: persist the readable bundle in the recovery branch and publish a separa
 Retry 4: run the DEM2-vendored length-aware JPS reader; rebase generated reports and readable sequence bundle onto the current recovery branch before pushing.
 
 Retry 5: execute JPS reader unit tests and capture exact binary byte windows at each unresolved parser offset.
+
+Retry 6: capture Rust parser callstack for all remaining Invalid JPS string length cases; unit tests must still pass before extraction.
