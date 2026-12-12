@@ -1,0 +1,88 @@
+name: Probe Epic Mickey 2 NIF parsing with PyFFI
+
+on:
+  push:
+    branches:
+      - recovery/dem2-extract-packaging
+    paths:
+      - .automation/START_DEM2_NIF_PYFFI_PROBE.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dem2-nif-pyffi-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout recovery branch
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/dem2-extract-packaging
+          fetch-depth: 1
+          lfs: false
+
+      - name: Set up legacy-compatible Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.8.18"
+
+      - name: Install pinned PyFFI parser
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python -m pip install --disable-pip-version-check "PyFFI==2.2.3"
+          if ($LASTEXITCODE -ne 0) { throw "Pinned PyFFI installation failed." }
+          python -c "from pyffi.formats.nif import NifFormat; print('PyFFI NIF reader loaded')"
+
+      - name: Download verified PAK extraction source
+        env:
+          GH_TOKEN: \${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path nif_source | Out-Null
+          gh release download dem2-pak-extracted-2026-12-10 --repo "$env:GITHUB_REPOSITORY" --dir nif_source --pattern "DEM2_pakfiles_extracted.tar.gz.part001" --pattern "DEM2_PAK_ENTRIES.csv" --pattern "SHA256SUMS.txt"
+          Get-ChildItem nif_source | Select-Object Name,Length
+
+      - name: Run read-only NIF sample parser probe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python -m py_compile tools/probe_dem2_nif_pyffi.py
+          if ($LASTEXITCODE -ne 0) { throw "NIF PyFFI probe syntax validation failed." }
+          python tools/probe_dem2_nif_pyffi.py
+          if ($LASTEXITCODE -ne 0) { throw "NIF PyFFI probe failed with exit code $LASTEXITCODE." }
+
+      - name: Upload NIF parser probe results
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEM2-NIF-PyFFI-probe
+          path: |
+            recovery_output/nif_pyffi_probe/DEM2_NIF_PYFFI_PROBE.json
+            recovery_output/nif_pyffi_probe/DEM2_NIF_PYFFI_PROBE.csv
+            recovery_output/nif_pyffi_probe/DEM2_NIF_PYFFI_PROBE.md
+            recovery_output/nif_pyffi_probe/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit NIF parser probe report
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recovery_output/nif_pyffi_probe/DEM2_NIF_PYFFI_PROBE.json recovery_output/nif_pyffi_probe/DEM2_NIF_PYFFI_PROBE.csv recovery_output/nif_pyffi_probe/DEM2_NIF_PYFFI_PROBE.md recovery_output/nif_pyffi_probe/SHA256SUMS.txt
+          if (git diff --cached --quiet) {
+            Write-Host "No NIF PyFFI probe report changes to commit."
+          } else {
+            git commit -m "Add read-only Epic Mickey 2 NIF PyFFI probe"
+            git fetch origin recovery/dem2-extract-packaging
+            git rebase FETCH_HEAD
+            git push origin HEAD:recovery/dem2-extract-packaging
+          }
